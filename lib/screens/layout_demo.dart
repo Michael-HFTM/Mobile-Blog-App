@@ -28,6 +28,7 @@ class _LayoutDemoState extends State<LayoutDemo> {
               ),
             ),
           ),
+
           Section(
             title: "Padding",
             child: Row(
@@ -47,19 +48,22 @@ class _LayoutDemoState extends State<LayoutDemo> {
               ],
             ),
           ),
+
           const Section(
             title: "Row (horizontal)",
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [Box(Colors.red), Box(Colors.green), Box(Colors.blue)],
             ),
           ),
+
           const Section(
             title: "Column (vertikal)",
             child: Column(
               children: [Box(Colors.red), Box(Colors.green), Box(Colors.blue)],
             ),
           ),
+
           Section(
             title: "Expanded (flex 1 : 2)",
             child: Row(
@@ -72,6 +76,7 @@ class _LayoutDemoState extends State<LayoutDemo> {
               ],
             ),
           ),
+
           Section(
             title: "Stack (übereinander)",
             child: Center(
@@ -110,6 +115,7 @@ class _LayoutDemoState extends State<LayoutDemo> {
               ),
             ),
           ),
+
           Section(
             title: "Horizontales Scrolling",
             child: SizedBox(
@@ -124,6 +130,7 @@ class _LayoutDemoState extends State<LayoutDemo> {
               ),
             ),
           ),
+
           Section(
             title: "Column vs. SingleChildScrollView",
             child: Column(
@@ -150,7 +157,10 @@ class _LayoutDemoState extends State<LayoutDemo> {
   }
 
   Widget _manyLines() => Column(
-    children: List.generate(10, (index) => ListTile(title: Text("Zeile ${index + 1}"))),
+    children: List.generate(
+      10,
+      (index) => ListTile(title: Text("Zeile ${index + 1}")),
+    ),
   );
 }
 
@@ -191,7 +201,7 @@ class DecoratedContainer extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: const LinearGradient(colors: [Colors.purple, Colors.blue]),
         borderRadius: BorderRadius.circular(16),
-        boxShadow: const [BoxShadow(blurRadius: 8, color: Colors.black26)],
+        boxShadow: const [BoxShadow(blurRadius: 16, color: Colors.black26)],
       ),
       child: const Text("Container", style: TextStyle(color: Colors.white)),
     );
