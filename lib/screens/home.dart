@@ -1,4 +1,5 @@
 import 'package:blog_app/models/blog.dart';
+import 'package:blog_app/screens/layout_demo.dart';
 import 'package:flutter/material.dart';
 
 class Home extends StatefulWidget {
@@ -35,7 +36,19 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Blog")),
+      appBar: AppBar(
+        title: const Text("Blog"),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.dashboard),
+            tooltip: "Layout-Demo",
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const LayoutDemo()),
+            ),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => setState(
           () => blogs.add(
