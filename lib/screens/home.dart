@@ -1,4 +1,5 @@
 import 'package:blog_app/models/blog.dart';
+import 'package:blog_app/screens/blog-detail.dart';
 import 'package:material_ui/material_ui.dart';
 
 class Home extends StatefulWidget {
@@ -66,23 +67,32 @@ class BlogWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              blog.title,
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-            ),
-            SizedBox(height: 8.0),
-            Text(blog.content),
-            SizedBox(height: 8.0),
-            Text(
-              "${blog.createdAt.day}.${blog.createdAt.month}.${blog.createdAt.year}",
-            ),
-          ],
+    return GestureDetector(
+      onTap: () => {
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+              builder: (context) => BlogDetail(blog: blog),
+          ),
+        )
+      },
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                blog.title,
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+              ),
+              SizedBox(height: 8.0),
+              Text(blog.content),
+              SizedBox(height: 8.0),
+              Text(
+                "${blog.createdAt.day}.${blog.createdAt.month}.${blog.createdAt.year}",
+              ),
+            ],
+          ),
         ),
       ),
     );
