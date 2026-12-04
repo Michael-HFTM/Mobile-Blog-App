@@ -1,5 +1,5 @@
 import 'package:blog_app/models/blog.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
