@@ -1,21 +1,18 @@
-
 import 'package:blog_app/models/blog.dart';
-import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BlogDetail extends StatefulWidget {
 
+  const BlogDetail({super.key, required this.blogList, required this.index});
 
-  const BlogDetail({super.key, required this.blog});
-
-  final Blog blog;
+  final int index;
+  final List<Blog> blogList;
 
   @override
   State<StatefulWidget> createState() => _BlogDetailState();
 }
 
 class _BlogDetailState extends State<BlogDetail> {
-
   @override
   void initState() {
     super.initState();
@@ -23,6 +20,9 @@ class _BlogDetailState extends State<BlogDetail> {
 
   @override
   Widget build(BuildContext context) {
+    final blog = widget.blogList[widget.index];
+    final hasNext = widget.blogList.length > widget.index;
+
     return Scaffold(
       appBar: AppBar(title: const Text("Blogdetail")),
       body: Card(
@@ -32,23 +32,35 @@ class _BlogDetailState extends State<BlogDetail> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                widget.blog.title,
+                blog.title,
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
               ),
               SizedBox(height: 8.0),
-              Text(widget.blog.content),
+              Text(blog.content),
               SizedBox(height: 8.0),
               Text(
-                "${widget.blog.createdAt.day}.${widget.blog.createdAt.month}.${widget.blog.createdAt.year}",
+                "${blog.createdAt.day}.${blog.createdAt.month}.${blog.createdAt.year}",
               ),
               SizedBox(height: 8.0),
-              TextButton(onPressed: () => Navigator.of(context).pop(), child: Text("Zurück"))
+              Row(
+                children: [
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    child: Text("Zurück"),
+                  ),
+                  TextButton(
+                    onPressed: () => {
+                      Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                              builder: (context) => BlogDetail(blogList: blogList, index: index)
+                          ),
+                      )    
+                    }
+              ),
             ],
           ),
         ),
-      )
+      ),
     );
   }
-
-
 }

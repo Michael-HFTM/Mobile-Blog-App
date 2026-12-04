@@ -53,7 +53,7 @@ class _HomeState extends State<Home> {
         padding: const EdgeInsets.all(8.0),
         child: ListView.builder(
           itemCount: blogs.length,
-          itemBuilder: (context, index) => BlogWidget(blog: blogs[index]),
+          itemBuilder: (context, index) => BlogWidget(blogList: blogs, index: index),
         ),
       ),
     );
@@ -61,17 +61,21 @@ class _HomeState extends State<Home> {
 }
 
 class BlogWidget extends StatelessWidget {
-  const BlogWidget({super.key, required this.blog});
+  const BlogWidget({super.key, required this.blogList, required this.index});
 
-  final Blog blog;
+  final List<Blog> blogList;
+  final int index;
 
   @override
   Widget build(BuildContext context) {
+
+    final blog = blogList[index];
+
     return GestureDetector(
       onTap: () => {
         Navigator.of(context).push(
           MaterialPageRoute<void>(
-              builder: (context) => BlogDetail(blog: blog),
+              builder: (context) => BlogDetail(blogList: blogList, index: index),
           ),
         )
       },
