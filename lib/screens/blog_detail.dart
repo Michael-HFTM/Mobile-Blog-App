@@ -1,4 +1,5 @@
 import 'package:blog_app/models/blog.dart';
+import 'package:blog_app/screens/blog_editor.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BlogDetail extends StatelessWidget {
@@ -16,6 +17,28 @@ class BlogDetail extends StatelessWidget {
     );
   }
 
+  Future<void> _confirmDelete(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text("Beitrag löschen?"),
+        content: const Text("Dieser Beitrag wird endgültig gelöscht."),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text("Abbrechen"),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text("Löschen"),
+          ),
+        ],
+      ),
+    );
+    // UI only: nothing is deleted yet, just return to the list
+    if (confirmed == true && context.mounted) Navigator.of(context).pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final blog = blogList[index];
@@ -23,7 +46,23 @@ class BlogDetail extends StatelessWidget {
     final hasNext = index + 1 < blogList.length;
 
     return Scaffold(
-      appBar: AppBar(title: Text(blog.title)),
+      appBar: AppBar(
+        title: Text(blog.title),
+        actions: [
+          IconButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (context) => BlogEditor(blog: blog)),
+            ),
+            icon: const Icon(Icons.edit),
+            tooltip: "Bearbeiten",
+          ),
+          IconButton(
+            onPressed: () => _confirmDelete(context),
+            icon: const Icon(Icons.delete),
+            tooltip: "Löschen",
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16.0),
         children: [

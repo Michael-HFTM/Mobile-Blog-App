@@ -1,5 +1,7 @@
 import 'package:blog_app/models/blog.dart';
 import 'package:blog_app/screens/blog_detail.dart';
+import 'package:blog_app/screens/blog_editor.dart';
+import 'package:blog_app/screens/settings.dart';
 import 'package:material_ui/material_ui.dart';
 
 class Home extends StatefulWidget {
@@ -49,21 +51,23 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Blog")),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => setState(
-          () => blogs.add(
-            Blog(
-              id: blogs.length + 1, // the backend assigns ids; local placeholder only
-              title: "Neuer Blog",
-              contentPreview: "Dieser Blog wurde gerade hinzugefügt.",
-              author: "ich",
-              createdAt: DateTime.now(),
-              likes: 0,
-              comments: 0,
+      appBar: AppBar(
+        title: const Text("Blog"),
+        actions: [
+          IconButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (context) => const Settings()),
             ),
+            icon: const Icon(Icons.settings),
+            tooltip: "Einstellungen",
           ),
+        ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (context) => const BlogEditor()),
         ),
+        tooltip: "Neuer Beitrag",
         child: const Icon(Icons.add),
       ),
       body: Padding(
