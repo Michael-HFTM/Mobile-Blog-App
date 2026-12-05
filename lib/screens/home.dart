@@ -1,5 +1,5 @@
 import 'package:blog_app/models/blog.dart';
-import 'package:blog_app/screens/blog-detail.dart';
+import 'package:blog_app/screens/blog_detail.dart';
 import 'package:material_ui/material_ui.dart';
 
 class Home extends StatefulWidget {
@@ -10,23 +10,36 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  final blogs = [
-    Blog(
-      title: "Flutter Grundlagen",
-      content: "Heute habe ich gelernt, wie Widgets in Flutter aufgebaut sind und warum alles ein Widget ist.",
-      createdAt: DateTime.now(),
-    ),
-    Blog(
-      title: "ListView vs. Column",
-      content: "Column scrollt nicht, ListView schon. Mit ListView.builder werden nur die sichtbaren Einträge gebaut.",
-      createdAt: DateTime.now(),
-    ),
-    Blog(
-      title: "Mein Wochenende",
-      content: "Am Samstag war ich in der Schule, am Sonntag habe ich an meiner Blog-App weitergearbeitet.",
-      createdAt: DateTime.now(),
-    ),
-  ];
+  // sample entries in the shape of the "data" array from GET /entries
+  final blogs = <Map<String, dynamic>>[
+    {
+      "id": 1,
+      "title": "Flutter Grundlagen",
+      "contentPreview": "Heute habe ich gelernt, wie Widgets in Flutter aufgebaut sind und warum alles ein Widget ist.",
+      "author": "michael-hftm",
+      "createdAt": "2026-09-20T09:15:00",
+      "likes": 4,
+      "comments": 1,
+    },
+    {
+      "id": 2,
+      "title": "ListView vs. Column",
+      "contentPreview": "Column scrollt nicht, ListView schon. Mit ListView.builder werden nur die sichtbaren Einträge gebaut.",
+      "author": "student@hftm.ch",
+      "createdAt": "2026-09-22T14:30:00",
+      "likes": 2,
+      "comments": 0,
+    },
+    {
+      "id": 3,
+      "title": "Mein Wochenende",
+      "contentPreview": "Am Samstag war ich in der Schule, am Sonntag habe ich an meiner Blog-App weitergearbeitet.",
+      "author": "michael-hftm",
+      "createdAt": "2026-09-25T18:32:59",
+      "likes": 0,
+      "comments": 3,
+    },
+  ].map(Blog.fromJson).toList();
 
   @override
   void initState() {
@@ -41,9 +54,13 @@ class _HomeState extends State<Home> {
         onPressed: () => setState(
           () => blogs.add(
             Blog(
+              id: blogs.length + 1, // the backend assigns ids; local placeholder only
               title: "Neuer Blog",
-              content: "Dieser Blog wurde gerade hinzugefügt.",
+              contentPreview: "Dieser Blog wurde gerade hinzugefügt.",
+              author: "ich",
               createdAt: DateTime.now(),
+              likes: 0,
+              comments: 0,
             ),
           ),
         ),
@@ -68,18 +85,16 @@ class BlogWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     final blog = blogList[index];
 
-    return GestureDetector(
-      onTap: () => {
-        Navigator.of(context).push(
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
-              builder: (context) => BlogDetail(blogList: blogList, index: index),
+            builder: (context) => BlogDetail(blogList: blogList, index: index),
           ),
-        )
-      },
-      child: Card(
+        ),
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: Column(
@@ -90,11 +105,9 @@ class BlogWidget extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
               ),
               SizedBox(height: 8.0),
-              Text(blog.content),
+              Text(blog.contentPreview, maxLines: 3, overflow: TextOverflow.ellipsis),
               SizedBox(height: 8.0),
-              Text(
-                "${blog.createdAt.day}.${blog.createdAt.month}.${blog.createdAt.year}",
-              ),
+              BlogMeta(blog: blog),
             ],
           ),
         ),
