@@ -18,10 +18,20 @@ class _BlogDetailState extends State<BlogDetail> {
     super.initState();
   }
 
+  void _goTo(int index) {
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (context) => BlogDetail(blogList: widget.blogList, index: index),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+
     final blog = widget.blogList[widget.index];
-    final hasNext = widget.blogList.length > widget.index;
+    final hasPrevious = widget.index > 0;
+    final hasNext = widget.index + 1 < widget.blogList.length;
 
     return Scaffold(
       appBar: AppBar(title: const Text("Blogdetail")),
@@ -33,29 +43,28 @@ class _BlogDetailState extends State<BlogDetail> {
             children: [
               Text(
                 blog.title,
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
               ),
-              SizedBox(height: 8.0),
+              const SizedBox(height: 8.0),
               Text(blog.content),
-              SizedBox(height: 8.0),
+              const SizedBox(height: 8.0),
               Text(
                 "${blog.createdAt.day}.${blog.createdAt.month}.${blog.createdAt.year}",
               ),
-              SizedBox(height: 8.0),
+              const SizedBox(height: 8.0),
               Row(
                 children: [
-                  TextButton(
-                    onPressed: () => Navigator.of(context).pop(),
-                    child: Text("Zurück"),
+                  IconButton(
+                    onPressed: hasPrevious ? () => _goTo(widget.index - 1) : null,
+                    icon: const Icon(Icons.chevron_left),
+                    tooltip: "Vorheriger Blog",
                   ),
-                  TextButton(
-                    onPressed: () => {
-                      Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                              builder: (context) => BlogDetail(blogList: blogList, index: index)
-                          ),
-                      )    
-                    }
+                  IconButton(
+                    onPressed: hasNext ? () => _goTo(widget.index + 1) : null,
+                    icon: const Icon(Icons.chevron_right),
+                    tooltip: "Nächster Blog",
+                  ),
+                ],
               ),
             ],
           ),
