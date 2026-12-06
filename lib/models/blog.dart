@@ -19,13 +19,13 @@ class Blog {
   });
 
   factory Blog.fromJson(Map<String, dynamic> json) => Blog(
-        id: json['id'] as int,
-        title: json['title'] as String,
-        contentPreview: json['contentPreview'] as String,
-        author: json['author'] as String,
-        // backend sends LocalDateTime without time zone
-        createdAt: DateTime.parse(json['createdAt'] as String),
-        likes: json['likes'] as int,
-        comments: json['comments'] as int,
-      );
+    id: json['id'] as int,
+    title: json['title'] as String,
+    contentPreview: json['contentPreview'] as String,
+    author: json['author'] as String,
+    // backend sends LocalDateTime without time zone
+    createdAt: DateTime.parse(json['createdAt'] as String),
+    likes: json['likes'] as int,
+    comments: json['comments'] as int,
+  );
 }

@@ -11,43 +11,48 @@ int _indexOf(GoRouterState state) =>
     sampleBlogs.indexWhere((b) => '${b.id}' == state.pathParameters['id']);
 
 GoRouter createRouter() => GoRouter(
-      initialLocation: AppRoutes.home,
-      routes: [
-        StatefulShellRoute.indexedStack(
-          builder: (context, state, shell) => ScaffoldWithNavBar(shell: shell),
-          branches: [
-            StatefulShellBranch(routes: [
-              GoRoute(
-                path: AppRoutes.home,
-                builder: (context, state) => const Home(),
-                routes: [
-                  GoRoute(
-                    path: AppRoutes.blogDetail,
-                    // unknown id (e.g. stale deep link) -> back to the list
-                    redirect: (context, state) => _indexOf(state) < 0 ? AppRoutes.home : null,
-                    builder: (context, state) =>
-                        BlogDetail(blogList: sampleBlogs, index: _indexOf(state)),
-                    routes: [
-                      GoRoute(
-                        path: AppRoutes.blogEdit,
-                        builder: (context, state) =>
-                            BlogEditor(blog: sampleBlogs[_indexOf(state)]),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ]),
-            StatefulShellBranch(routes: [
-              GoRoute(path: AppRoutes.create, builder: (context, state) => const BlogEditor()),
-            ]),
-            StatefulShellBranch(routes: [
-              GoRoute(path: AppRoutes.settings, builder: (context, state) => const Settings()),
-            ]),
+  initialLocation: AppRoutes.home,
+  routes: [
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, shell) => ScaffoldWithNavBar(shell: shell),
+      branches: [
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: AppRoutes.home,
+              builder: (context, state) => const Home(),
+              routes: [
+                GoRoute(
+                  path: AppRoutes.blogDetail,
+                  // unknown id (e.g. stale deep link) -> back to the list
+                  redirect: (context, state) => _indexOf(state) < 0 ? AppRoutes.home : null,
+                  builder: (context, state) =>
+                      BlogDetail(blogList: sampleBlogs, index: _indexOf(state)),
+                  routes: [
+                    GoRoute(
+                      path: AppRoutes.blogEdit,
+                      builder: (context, state) => BlogEditor(blog: sampleBlogs[_indexOf(state)]),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: AppRoutes.create, builder: (context, state) => const BlogEditor()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: AppRoutes.settings, builder: (context, state) => const Settings()),
           ],
         ),
       ],
-    );
+    ),
+  ],
+);
 
 // Bottom bar on phones, side rail on wide screens.
 class ScaffoldWithNavBar extends StatelessWidget {
