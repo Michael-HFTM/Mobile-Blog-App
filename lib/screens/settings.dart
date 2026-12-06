@@ -1,3 +1,4 @@
+import 'package:blog_app/theme/theme_mode_scope.dart';
 import 'package:material_ui/material_ui.dart';
 
 class Settings extends StatefulWidget {
@@ -13,26 +14,55 @@ class _SettingsState extends State<Settings> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final themeMode = ThemeModeScope.of(context);
 
     return Scaffold(
       appBar: AppBar(title: const Text("Einstellungen")),
-      body: RadioGroup<String>(
-        groupValue: _locale,
-        onChanged: (value) => setState(() => _locale = value!),
-        child: ListView(
-          children: [
-            ListTile(
-              title: Text(
-                "Sprache",
-                style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.primary),
-              ),
+      body: ListView(
+        children: [
+          const _SectionTitle("Design"),
+          RadioGroup<ThemeMode>(
+            groupValue: themeMode.value,
+            onChanged: (value) => themeMode.value = value!,
+            child: const Column(
+              children: [
+                RadioListTile(value: ThemeMode.system, title: Text("System")),
+                RadioListTile(value: ThemeMode.light, title: Text("Hell")),
+                RadioListTile(value: ThemeMode.dark, title: Text("Dunkel")),
+              ],
             ),
-            const RadioListTile(value: "", title: Text("System")),
-            const RadioListTile(value: "de", title: Text("Deutsch")),
-            const RadioListTile(value: "en", title: Text("English")),
-          ],
-        ),
+          ),
+          const Divider(),
+          const _SectionTitle("Sprache"),
+          RadioGroup<String>(
+            groupValue: _locale,
+            onChanged: (value) => setState(() => _locale = value!),
+            child: const Column(
+              children: [
+                RadioListTile(value: "", title: Text("System")),
+                RadioListTile(value: "de", title: Text("Deutsch")),
+                RadioListTile(value: "en", title: Text("English")),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ListTile(
+      title: Text(
+        text,
+        style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.primary),
       ),
     );
   }

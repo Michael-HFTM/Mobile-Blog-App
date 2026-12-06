@@ -19,4 +19,25 @@ void main() {
     expect(app.theme?.colorScheme.brightness, Brightness.light);
     expect(app.darkTheme?.colorScheme.brightness, Brightness.dark);
   });
+
+  testWidgets('theme mode can be changed in the settings', (tester) async {
+    tester.view.physicalSize = const Size(400, 800); // phone size -> bottom bar
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const MainApp());
+    ThemeMode themeMode() => tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode!;
+    expect(themeMode(), ThemeMode.system);
+
+    await tester.tap(find.text("Einstellungen"));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text("Dunkel"));
+    await tester.pumpAndSettle();
+    expect(themeMode(), ThemeMode.dark);
+    expect(Theme.of(tester.element(find.text("Dunkel"))).brightness, Brightness.dark);
+
+    await tester.tap(find.text("Hell"));
+    await tester.pumpAndSettle();
+    expect(themeMode(), ThemeMode.light);
+  });
 }

@@ -11,6 +11,7 @@ der Entwicklung ergänzt.
 | `AppBar`                  | Titelleiste oben auf einer Seite, optional mit Aktions-Buttons.                                   |
 | `Card`                    | Karte mit abgerundeten Ecken und Schatten zum Gruppieren von Inhalt.                              |
 | `Column`                  | Ordnet Kinder vertikal untereinander an.                                                          |
+| `Divider`                 | Waagrechte Trennlinie, z. B. zwischen Abschnitten.                                                |
 | `Expanded`                | Lässt ein Kind einer `Row`/`Column` den restlichen Platz füllen.                                  |
 | `Form`                    | Fasst Eingabefelder zusammen, damit sie gemeinsam validiert werden können.                        |
 | `Icon`                    | Zeigt ein Material-Icon an.                                                                       |
@@ -36,7 +37,9 @@ der Entwicklung ergänzt.
 | `Text`                    | Zeigt einen Text an.                                                                              |
 | `TextButton`              | Flacher Button mit Text, typisch in Dialogen.                                                     |
 | `TextFormField`           | Texteingabefeld mit Validierung.                                                                  |
+| `ThemeModeScope`          | *(eigenes Widget)* `InheritedNotifier`, der den gewählten `ThemeMode` unterhalb von `MainApp` bereitstellt. |
 | `Theme`                   | Stellt das `ThemeData` im Baum bereit. Abruf mit `Theme.of(context)`.                             |
+| `ValueListenableBuilder`  | Baut sein Kind neu, sobald sich der Wert eines `ValueNotifier` ändert.                            |
 | `VerticalDivider`         | Senkrechte Trennlinie.                                                                            |
 
 ## Weitere Klassen (keine Widgets)
@@ -62,6 +65,8 @@ verwendet.
 | `GlobalKey`             | Eindeutiger Schlüssel, über den man auf den `State` eines Widgets zugreift (hier `FormState`). |
 | `State`                 | Veränderlicher Zustand eines `StatefulWidget`. Mit `setState()` wird ein Neuaufbau ausgelöst.  |
 | `TextEditingController` | Liest und setzt den Text eines Eingabefelds. Muss in `dispose()` freigegeben werden.           |
+| `InheritedNotifier`     | Basisklasse für Widgets, die einen Notifier im Baum bereitstellen und Leser bei Änderung neu bauen. |
+| `ValueNotifier`         | Hält einen Wert und benachrichtigt Zuhörer bei Änderung. Muss in `dispose()` freigegeben werden. |
 
 ### Darstellung und Allgemeines
 
@@ -83,4 +88,5 @@ verwendet.
 | `Color`         | Eine Farbe als ARGB-Wert, z. B. `Color(0xFF2E5E8C)`.                                                      |
 | `ColorScheme`   | Farbpalette der App. `ColorScheme.fromSeed` leitet alle Farben aus einer Grundfarbe ab (hell und dunkel). |
 | `TextTheme`     | Definierte Textstile (`headlineSmall`, `titleMedium`, `bodyLarge` …), die die Texte der App verwenden.    |
+| `ThemeMode`     | Wählt zwischen hellem, dunklem oder System-Theme (`MaterialApp.themeMode`).                               |
 | `ThemeData`     | Gesamtes Theme der App (Farben, Schriften, Komponenten-Themes). Wird an `MaterialApp` übergeben.          |
