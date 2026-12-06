@@ -1,0 +1,92 @@
+# Verwendete Widgets und Klassen
+
+Übersicht der in der App verwendeten Flutter-Widgets und weiterer Klassen. Die Liste wird im Verlauf
+der Entwicklung ergänzt.
+
+## Widgets
+
+| Widget                    | Funktion                                                                                          |
+|---------------------------|---------------------------------------------------------------------------------------------------|
+| `AlertDialog`             | Standard-Dialog mit Titel, Inhalt und Aktions-Buttons.                                            |
+| `AppBar`                  | Titelleiste oben auf einer Seite, optional mit Aktions-Buttons.                                   |
+| `Card`                    | Karte mit abgerundeten Ecken und Schatten zum Gruppieren von Inhalt.                              |
+| `Column`                  | Ordnet Kinder vertikal untereinander an.                                                          |
+| `Divider`                 | Waagrechte Trennlinie, z. B. zwischen Abschnitten.                                                |
+| `Expanded`                | Lässt ein Kind einer `Row`/`Column` den restlichen Platz füllen.                                  |
+| `Form`                    | Fasst Eingabefelder zusammen, damit sie gemeinsam validiert werden können.                        |
+| `Icon`                    | Zeigt ein Material-Icon an.                                                                       |
+| `IconButton`              | Antippbarer Button, der nur ein Icon zeigt.                                                       |
+| `InkWell`                 | Macht einen Bereich antippbar und zeigt einen Ripple-Effekt.                                      |
+| `ListTile`                | Standardisierte Listenzeile mit Titel und optionalen Zusatzelementen.                             |
+| `ListView`                | Scrollbare Liste mit fest übergebenen Kindern.                                                    |
+| `ListView.builder`        | Scrollbare Liste, die Einträge erst beim Sichtbarwerden baut.                                     |
+| `MaterialApp.router`      | Wurzel-Widget der App. Stellt Theme bereit und übergibt die Navigation an einen Router.           |
+| `MediaQuery`              | Liefert Bildschirm- und Geräteinfos, z. B. die Breite über `MediaQuery.sizeOf(context)`.          |
+| `NavigationBar`           | Tab-Navigationsleiste unten (schmale Bildschirme).                                                |
+| `NavigationDestination`   | Ein Eintrag (Icon + Label) in der `NavigationBar`.                                                |
+| `NavigationRail`          | Seitliche Tab-Navigation (breite Bildschirme).                                                    |
+| `Navigator`               | Verwaltet den Seiten-Stack. Hier wird damit ein Dialog geschlossen (`Navigator.of(context).pop`). |
+| `Padding`                 | Fügt Innenabstand um ein Kind ein.                                                                |
+| `RadioGroup`              | Verwaltet den ausgewählten Wert für alle Radio-Buttons darunter.                                  |
+| `RadioListTile`           | Listenzeile mit Radio-Button.                                                                     |
+| `Row`                     | Ordnet Kinder horizontal nebeneinander an.                                                        |
+| `SafeArea`                | Hält Inhalt von Systembereichen fern (Notch, Gestenleiste).                                       |
+| `Scaffold`                | Grundgerüst einer Seite mit Plätzen für AppBar, Inhalt und untere Leiste.                         |
+| `SizedBox`                | Box mit fester Größe, meist als Abstandhalter genutzt.                                            |
+| `StatefulNavigationShell` | *(go_router)* Zeigt den aktiven Tab einer `StatefulShellRoute` an und wechselt Tabs.              |
+| `Text`                    | Zeigt einen Text an.                                                                              |
+| `TextButton`              | Flacher Button mit Text, typisch in Dialogen.                                                     |
+| `TextFormField`           | Texteingabefeld mit Validierung.                                                                  |
+| `ThemeModeScope`          | *(eigenes Widget)* `InheritedNotifier`, der den gewählten `ThemeMode` unterhalb von `MainApp` bereitstellt. |
+| `Theme`                   | Stellt das `ThemeData` im Baum bereit. Abruf mit `Theme.of(context)`.                             |
+| `ValueListenableBuilder`  | Baut sein Kind neu, sobald sich der Wert eines `ValueNotifier` ändert.                            |
+| `VerticalDivider`         | Senkrechte Trennlinie.                                                                            |
+
+## Weitere Klassen (keine Widgets)
+
+Konfigurations-, Hilfs- und Zustandsobjekte. Sie zeichnen selbst nichts, sondern werden von Widgets
+verwendet.
+
+### Navigation (go_router)
+
+| Klasse                | Funktion                                                                                                       |
+|-----------------------|----------------------------------------------------------------------------------------------------------------|
+| `GoRouter`            | Router-Konfiguration mit Start-URL und allen Routen. Wird an `MaterialApp.router` übergeben.                   |
+| `GoRoute`             | Verbindet einen URL-Pfad mit einem `builder`, der die Seite erzeugt. Verschachtelte Routen bilden einen Stack. |
+| `GoRouterState`       | Infos zur aktuellen Route, z. B. Pfad-Parameter wie `:id`.                                                     |
+| `StatefulShellRoute`  | Route mit gemeinsamem Rahmen (z. B. Navigationsleiste) um mehrere Tabs, die ihren Zustand behalten.            |
+| `StatefulShellBranch` | Ein Tab innerhalb einer `StatefulShellRoute` mit eigenem Navigations-Stack.                                    |
+
+### Formulare und Zustand
+
+| Klasse                  | Funktion                                                                                       |
+|-------------------------|------------------------------------------------------------------------------------------------|
+| `FormState`             | Zustand eines `Form`. Mit `validate()` werden alle Felder geprüft.                             |
+| `GlobalKey`             | Eindeutiger Schlüssel, über den man auf den `State` eines Widgets zugreift (hier `FormState`). |
+| `State`                 | Veränderlicher Zustand eines `StatefulWidget`. Mit `setState()` wird ein Neuaufbau ausgelöst.  |
+| `TextEditingController` | Liest und setzt den Text eines Eingabefelds. Muss in `dispose()` freigegeben werden.           |
+| `InheritedNotifier`     | Basisklasse für Widgets, die einen Notifier im Baum bereitstellen und Leser bei Änderung neu bauen. |
+| `ValueNotifier`         | Hält einen Wert und benachrichtigt Zuhörer bei Änderung. Muss in `dispose()` freigegeben werden. |
+
+### Darstellung und Allgemeines
+
+| Klasse                      | Funktion                                                                                   |
+|-----------------------------|--------------------------------------------------------------------------------------------|
+| `BuildContext`              | Position eines Widgets im Baum. Wird für Navigation, `MediaQuery`, Dialoge usw. gebraucht. |
+| `EdgeInsets`                | Beschreibt Abstände (oben, unten, links, rechts), z. B. für `padding`.                     |
+| `Icons`                     | Sammlung der Material-Icon-Konstanten (z. B. `Icons.edit`).                                |
+| `InputDecoration`           | Gestaltung eines Eingabefelds (Label, Hinweis, Rahmen).                                    |
+| `NavigationRailDestination` | Beschreibt einen Eintrag (Icon + Label) in der `NavigationRail`.                           |
+| `TextStyle`                 | Schriftgestaltung (Größe, Gewicht, Farbe) für `Text`.                                      |
+
+### Theme und Gestaltung
+
+| Klasse          | Funktion                                                                                                  |
+|-----------------|-----------------------------------------------------------------------------------------------------------|
+| `AppBarTheme`   | Einheitliches Aussehen aller `AppBar`s (Farben, Titelschrift).                                            |
+| `CardThemeData` | Einheitliches Aussehen aller `Card`s (hier der Aussenabstand).                                            |
+| `Color`         | Eine Farbe als ARGB-Wert, z. B. `Color(0xFF2E5E8C)`.                                                      |
+| `ColorScheme`   | Farbpalette der App. `ColorScheme.fromSeed` leitet alle Farben aus einer Grundfarbe ab (hell und dunkel). |
+| `TextTheme`     | Definierte Textstile (`headlineSmall`, `titleMedium`, `bodyLarge` …), die die Texte der App verwenden.    |
+| `ThemeMode`     | Wählt zwischen hellem, dunklem oder System-Theme (`MaterialApp.themeMode`).                               |
+| `ThemeData`     | Gesamtes Theme der App (Farben, Schriften, Komponenten-Themes). Wird an `MaterialApp` übergeben.          |

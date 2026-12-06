@@ -1,11 +1,11 @@
 {
-    "name": "blog_app",
-    "short_name": "blog_app",
+    "name": "Blog App",
+    "short_name": "Blog App",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#1E4066",
+    "theme_color": "#2E5E8C",
+    "description": "Blog App – Blog-Client für das Modul Mobile Computing.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
