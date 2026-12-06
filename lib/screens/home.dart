@@ -30,6 +30,8 @@ class BlogWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -39,12 +41,14 @@ class BlogWidget extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                blog.title,
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-              ),
+              Text(blog.title, style: textTheme.titleMedium),
               const SizedBox(height: 8.0),
-              Text(blog.contentPreview, maxLines: 3, overflow: TextOverflow.ellipsis),
+              Text(
+                blog.contentPreview,
+                style: textTheme.bodyMedium,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+              ),
               const SizedBox(height: 8.0),
               BlogMeta(blog: blog),
             ],

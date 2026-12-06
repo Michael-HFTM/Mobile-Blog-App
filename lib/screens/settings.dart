@@ -13,17 +13,24 @@ class _SettingsState extends State<Settings> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
       appBar: AppBar(title: const Text("Einstellungen")),
       body: RadioGroup<String>(
         groupValue: _locale,
         onChanged: (value) => setState(() => _locale = value!),
         child: ListView(
-          children: const [
-            ListTile(title: Text("Sprache", style: TextStyle(fontWeight: FontWeight.bold))),
-            RadioListTile(value: "", title: Text("System")),
-            RadioListTile(value: "de", title: Text("Deutsch")),
-            RadioListTile(value: "en", title: Text("English")),
+          children: [
+            ListTile(
+              title: Text(
+                "Sprache",
+                style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.primary),
+              ),
+            ),
+            const RadioListTile(value: "", title: Text("System")),
+            const RadioListTile(value: "de", title: Text("Deutsch")),
+            const RadioListTile(value: "en", title: Text("English")),
           ],
         ),
       ),

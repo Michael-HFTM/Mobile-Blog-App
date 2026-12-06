@@ -1,4 +1,5 @@
 import 'package:blog_app/router/app_router.dart';
+import 'package:blog_app/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -26,6 +27,8 @@ class _MainAppState extends State<MainApp> {
   Widget build(BuildContext context) {
     return MaterialApp.router(
       title: "Blog App", // web tab title and Android task switcher
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark, // follows the system setting (ThemeMode.system)
       routerConfig: _router,
     );
   }

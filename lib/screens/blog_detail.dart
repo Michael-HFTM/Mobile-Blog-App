@@ -39,6 +39,7 @@ class BlogDetail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final blog = blogList[index];
+    final textTheme = Theme.of(context).textTheme;
     final hasPrevious = index > 0;
     final hasNext = index + 1 < blogList.length;
 
@@ -61,14 +62,11 @@ class BlogDetail extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16.0),
         children: [
-          Text(
-            blog.title,
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
-          ),
+          Text(blog.title, style: textTheme.headlineSmall),
           const SizedBox(height: 8.0),
           BlogMeta(blog: blog),
           const SizedBox(height: 16.0),
-          Text(blog.contentPreview, style: const TextStyle(fontSize: 16)),
+          Text(blog.contentPreview, style: textTheme.bodyLarge),
         ],
       ),
       bottomNavigationBar: SafeArea(
@@ -80,7 +78,7 @@ class BlogDetail extends StatelessWidget {
               icon: const Icon(Icons.chevron_left),
               tooltip: "Vorheriger Blog",
             ),
-            Text("${index + 1} / ${blogList.length}"),
+            Text("${index + 1} / ${blogList.length}", style: textTheme.labelLarge),
             IconButton(
               onPressed: hasNext ? () => _goTo(context, index + 1) : null,
               icon: const Icon(Icons.chevron_right),
@@ -101,22 +99,27 @@ class BlogMeta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    final iconColor = theme.colorScheme.onSurfaceVariant;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           "${blog.author} · ${blog.createdAt.day}.${blog.createdAt.month}.${blog.createdAt.year}",
+          style: style,
         ),
         const SizedBox(height: 4.0),
         Row(
           children: [
-            const Icon(Icons.favorite_border, size: 16),
+            Icon(Icons.favorite_border, size: 16, color: iconColor),
             const SizedBox(width: 4.0),
-            Text("${blog.likes}"),
+            Text("${blog.likes}", style: style),
             const SizedBox(width: 16.0),
-            const Icon(Icons.comment_outlined, size: 16),
+            Icon(Icons.comment_outlined, size: 16, color: iconColor),
             const SizedBox(width: 4.0),
-            Text("${blog.comments}"),
+            Text("${blog.comments}", style: style),
           ],
         ),
       ],

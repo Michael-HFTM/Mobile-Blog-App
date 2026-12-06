@@ -36,6 +36,7 @@ der Entwicklung ergänzt.
 | `Text`                    | Zeigt einen Text an.                                                                              |
 | `TextButton`              | Flacher Button mit Text, typisch in Dialogen.                                                     |
 | `TextFormField`           | Texteingabefeld mit Validierung.                                                                  |
+| `Theme`                   | Stellt das `ThemeData` im Baum bereit. Abruf mit `Theme.of(context)`.                             |
 | `VerticalDivider`         | Senkrechte Trennlinie.                                                                            |
 
 ## Weitere Klassen (keine Widgets)
@@ -72,3 +73,14 @@ verwendet.
 | `InputDecoration`           | Gestaltung eines Eingabefelds (Label, Hinweis, Rahmen).                                    |
 | `NavigationRailDestination` | Beschreibt einen Eintrag (Icon + Label) in der `NavigationRail`.                           |
 | `TextStyle`                 | Schriftgestaltung (Größe, Gewicht, Farbe) für `Text`.                                      |
+
+### Theme und Gestaltung
+
+| Klasse          | Funktion                                                                                                  |
+|-----------------|-----------------------------------------------------------------------------------------------------------|
+| `AppBarTheme`   | Einheitliches Aussehen aller `AppBar`s (Farben, Titelschrift).                                            |
+| `CardThemeData` | Einheitliches Aussehen aller `Card`s (hier der Aussenabstand).                                            |
+| `Color`         | Eine Farbe als ARGB-Wert, z. B. `Color(0xFF2E5E8C)`.                                                      |
+| `ColorScheme`   | Farbpalette der App. `ColorScheme.fromSeed` leitet alle Farben aus einer Grundfarbe ab (hell und dunkel). |
+| `TextTheme`     | Definierte Textstile (`headlineSmall`, `titleMedium`, `bodyLarge` …), die die Texte der App verwenden.    |
+| `ThemeData`     | Gesamtes Theme der App (Farben, Schriften, Komponenten-Themes). Wird an `MaterialApp` übergeben.          |
