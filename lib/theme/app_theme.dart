@@ -6,15 +6,16 @@ abstract final class AppTheme {
   // same blue as the launcher icon; Material 3 derives all other colors from it
   static const seedColor = Color(0xFF2E5E8C);
 
-  // bundled in assets/fonts, registered in pubspec.yaml
-  static const _headingFont = 'Merriweather';
+  // one font for the whole app; bundled in assets/fonts, registered in pubspec.yaml
+  static const fontFamily = 'Inter';
 
   static ThemeData get light => _build(Brightness.light);
   static ThemeData get dark => _build(Brightness.dark);
 
   static ThemeData _build(Brightness brightness) {
     final colorScheme = ColorScheme.fromSeed(seedColor: seedColor, brightness: brightness);
-    final base = ThemeData(colorScheme: colorScheme);
+    // fontFamily here applies to every text style, incl. buttons, inputs and nav labels
+    final base = ThemeData(colorScheme: colorScheme, fontFamily: fontFamily);
 
     return base.copyWith(
       textTheme: _textTheme(base.textTheme),
@@ -22,7 +23,6 @@ abstract final class AppTheme {
         backgroundColor: colorScheme.primaryContainer,
         foregroundColor: colorScheme.onPrimaryContainer,
         titleTextStyle: base.textTheme.titleLarge?.copyWith(
-          fontFamily: _headingFont,
           fontWeight: FontWeight.bold,
           color: colorScheme.onPrimaryContainer,
         ),
@@ -31,10 +31,9 @@ abstract final class AppTheme {
     );
   }
 
-  // Headings in the serif Merriweather, body text stays in the default font.
+  // Same font everywhere; headings stand out by weight only.
   static TextTheme _textTheme(TextTheme base) {
-    TextStyle? heading(TextStyle? style) =>
-        style?.copyWith(fontFamily: _headingFont, fontWeight: FontWeight.bold);
+    TextStyle? heading(TextStyle? style) => style?.copyWith(fontWeight: FontWeight.bold);
 
     return base.copyWith(
       displayLarge: heading(base.displayLarge),

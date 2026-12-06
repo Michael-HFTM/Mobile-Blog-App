@@ -4,11 +4,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  test('headings use Merriweather, body text keeps the default font', () {
-    final textTheme = AppTheme.light.textTheme;
-    expect(textTheme.headlineSmall?.fontFamily, 'Merriweather');
-    expect(textTheme.titleMedium?.fontFamily, 'Merriweather');
-    expect(textTheme.bodyMedium?.fontFamily, isNot('Merriweather'));
+  test('all text styles use the same font, headings are bold', () {
+    for (final theme in [AppTheme.light, AppTheme.dark]) {
+      final textTheme = theme.textTheme;
+      expect(textTheme.headlineSmall?.fontFamily, AppTheme.fontFamily);
+      expect(textTheme.titleMedium?.fontFamily, AppTheme.fontFamily);
+      expect(textTheme.bodyMedium?.fontFamily, AppTheme.fontFamily);
+      expect(textTheme.labelLarge?.fontFamily, AppTheme.fontFamily);
+      expect(theme.appBarTheme.titleTextStyle?.fontFamily, AppTheme.fontFamily);
+      expect(textTheme.headlineSmall?.fontWeight, FontWeight.bold);
+    }
   });
 
   testWidgets('app uses the theme', (tester) async {
