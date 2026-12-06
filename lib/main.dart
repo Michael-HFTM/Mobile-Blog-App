@@ -24,6 +24,9 @@ class _MainAppState extends State<MainApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(routerConfig: _router);
+    return MaterialApp.router(
+      title: "Blog App", // web tab title and Android task switcher
+      routerConfig: _router,
+    );
   }
 }
