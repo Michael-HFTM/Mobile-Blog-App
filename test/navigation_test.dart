@@ -16,27 +16,30 @@ void main() {
 
     await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(find.byType(FloatingActionButton), findsOneWidget); // back on the list
+    expect(find.text("ListView vs. Column"), findsOneWidget); // back on the list
+    expect(find.text("2 / 3"), findsNothing);
   });
 
-  testWidgets('settings, editor and delete dialog are reachable', (tester) async {
-    await tester.pumpWidget(const MainApp());
+  testWidgets('navbar reaches settings and editor; edit and delete from detail', (tester) async {
+    tester.view.physicalSize = const Size(400, 800); // phone size -> bottom bar
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
 
-    await tester.tap(find.byTooltip("Einstellungen"));
+    await tester.pumpWidget(const MainApp());
+    expect(find.byType(NavigationBar), findsOneWidget);
+
+    await tester.tap(find.text("Einstellungen"));
     await tester.pumpAndSettle();
     expect(find.text("Sprache"), findsOneWidget);
-    await tester.pageBack();
-    await tester.pumpAndSettle();
 
-    await tester.tap(find.byType(FloatingActionButton));
+    await tester.tap(find.text("Neuer Beitrag"));
     await tester.pumpAndSettle();
-    expect(find.text("Neuer Beitrag"), findsWidgets);
     await tester.tap(find.byTooltip("Speichern"));
     await tester.pump();
     expect(find.text("Darf nicht leer sein"), findsNWidgets(2)); // empty form is rejected
-    await tester.pageBack();
-    await tester.pumpAndSettle();
 
+    await tester.tap(find.text("Blogs"));
+    await tester.pumpAndSettle();
     await tester.tap(find.text("Flutter Grundlagen"));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip("Bearbeiten"));
@@ -49,6 +52,17 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(TextButton, "Löschen"));
     await tester.pumpAndSettle();
-    expect(find.byType(FloatingActionButton), findsOneWidget); // back on the list
+    expect(find.text("1 / 3"), findsNothing); // back on the list
+    expect(find.text("Flutter Grundlagen"), findsOneWidget);
+  });
+
+  testWidgets('wide screen shows a side rail instead of the bottom bar', (tester) async {
+    tester.view.physicalSize = const Size(1200, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const MainApp());
+    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
   });
 }

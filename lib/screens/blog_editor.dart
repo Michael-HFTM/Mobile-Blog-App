@@ -1,4 +1,6 @@
 import 'package:blog_app/models/blog.dart';
+import 'package:blog_app/router/app_routes.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 // Create (blog == null) and edit share one screen.
@@ -27,8 +29,14 @@ class _BlogEditorState extends State<BlogEditor> {
       (value == null || value.trim().isEmpty) ? "Darf nicht leer sein" : null;
 
   void _save() {
-    // UI only: nothing is persisted yet
-    if (_formKey.currentState!.validate()) Navigator.of(context).pop();
+    // UI only: nothing is persisted yet. Editing returns to the detail page,
+    // creating (its own tab, nothing to pop) goes to the list.
+    if (!_formKey.currentState!.validate()) return;
+    if (context.canPop()) return context.pop();
+    // the tab keeps its state, so start with an empty form next time
+    _title.clear();
+    _content.clear();
+    context.go(AppRoutes.home);
   }
 
   @override

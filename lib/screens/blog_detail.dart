@@ -1,5 +1,6 @@
 import 'package:blog_app/models/blog.dart';
-import 'package:blog_app/screens/blog_editor.dart';
+import 'package:blog_app/router/app_routes.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BlogDetail extends StatelessWidget {
@@ -9,12 +10,8 @@ class BlogDetail extends StatelessWidget {
   final List<Blog> blogList;
 
   void _goTo(BuildContext context, int index) {
-    // replace instead of push, so "back" always returns to the list
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute<void>(
-        builder: (context) => BlogDetail(blogList: blogList, index: index),
-      ),
-    );
+    // go() rebuilds the stack as list -> detail, so "back" always returns to the list
+    context.go(AppRoutes.toBlogDetail(blogList[index].id));
   }
 
   Future<void> _confirmDelete(BuildContext context) async {
@@ -36,7 +33,7 @@ class BlogDetail extends StatelessWidget {
       ),
     );
     // UI only: nothing is deleted yet, just return to the list
-    if (confirmed == true && context.mounted) Navigator.of(context).pop();
+    if (confirmed == true && context.mounted) context.go(AppRoutes.home);
   }
 
   @override
@@ -50,9 +47,7 @@ class BlogDetail extends StatelessWidget {
         title: Text(blog.title),
         actions: [
           IconButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (context) => BlogEditor(blog: blog)),
-            ),
+            onPressed: () => context.go(AppRoutes.toBlogEdit(blog.id)),
             icon: const Icon(Icons.edit),
             tooltip: "Bearbeiten",
           ),
