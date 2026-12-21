@@ -1,5 +1,5 @@
-import 'package:blog_app/data/blog_repository.dart';
 import 'package:blog_app/models/blog.dart';
+import 'package:blog_app/providers/blog_provider.dart';
 import 'package:blog_app/screens/blog_detail.dart';
 import 'package:blog_app/screens/blog_editor.dart';
 import 'package:blog_app/screens/home.dart';
@@ -7,19 +7,19 @@ import 'package:blog_app/screens/settings.dart';
 import 'package:blog_app/router/app_routes.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
-List<Blog> get _blogs => BlogRepository.instance.getBlogs();
-
-int _indexOf(GoRouterState state) =>
-    _blogs.indexWhere((b) => '${b.id}' == state.pathParameters['id']);
+Blog? _blogOf(BuildContext context, GoRouterState state) => context
+    .read<BlogProvider>()
+    .blogs
+    .where((b) => '${b.id}' == state.pathParameters['id'])
+    .firstOrNull;
 
 GoRouter createRouter() => GoRouter(
   initialLocation: AppRoutes.home,
   routes: [
-    StatefulShellRoute(
+    StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => ScaffoldWithNavBar(shell: shell),
-      // only the active tab is built, so Home reloads the blogs in initState() on every tab switch
-      navigatorContainerBuilder: (context, shell, children) => children[shell.currentIndex],
       branches: [
         StatefulShellBranch(
           routes: [
@@ -29,13 +29,13 @@ GoRouter createRouter() => GoRouter(
               routes: [
                 GoRoute(
                   path: AppRoutes.blogDetail,
-                  redirect: (context, state) => _indexOf(state) < 0 ? AppRoutes.home : null,
-                  builder: (context, state) =>
-                      BlogDetail(blogList: _blogs, index: _indexOf(state)),
+                  redirect: (context, state) =>
+                      _blogOf(context, state) == null ? AppRoutes.home : null,
+                  builder: (context, state) => BlogDetail(id: _blogOf(context, state)!.id),
                   routes: [
                     GoRoute(
                       path: AppRoutes.blogEdit,
-                      builder: (context, state) => BlogEditor(blog: _blogs[_indexOf(state)]),
+                      builder: (context, state) => BlogEditor(blog: _blogOf(context, state)),
                     ),
                   ],
                 ),

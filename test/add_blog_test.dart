@@ -10,6 +10,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(const MainApp());
+    await tester.pumpAndSettle();
     await tester.tap(find.text("Neuer Beitrag"));
     await tester.pumpAndSettle();
 

@@ -1,37 +1,34 @@
-import 'package:blog_app/data/blog_repository.dart';
 import 'package:blog_app/models/blog.dart';
+import 'package:blog_app/providers/blog_provider.dart';
 import 'package:blog_app/screens/blog_detail.dart';
 import 'package:blog_app/router/app_routes.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
-class Home extends StatefulWidget {
+class Home extends StatelessWidget {
   const Home({super.key});
 
   @override
-  State<Home> createState() => _HomeState();
-}
-
-class _HomeState extends State<Home> {
-  late List<Blog> _blogs;
-
-  @override
-  void initState() {
-    super.initState();
-    _blogs = BlogRepository.instance.getBlogs();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final provider = context.watch<BlogProvider>();
+    final blogs = provider.blogs;
+
     return Scaffold(
       appBar: AppBar(title: const Text("Blog")),
-      body: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: ListView.builder(
-          itemCount: _blogs.length,
-          itemBuilder: (context, index) => BlogWidget(blog: _blogs[index]),
-        ),
-      ),
+      // spinner only on the first load; later reloads keep the old list visible
+      body: provider.isLoading && blogs.isEmpty
+          ? const Center(child: CircularProgressIndicator())
+          : RefreshIndicator(
+              onRefresh: provider.loadBlogs,
+              child: ListView.builder(
+                // pull-to-refresh also works when the list is shorter than the screen
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.all(8.0),
+                itemCount: blogs.length,
+                itemBuilder: (context, index) => BlogWidget(blog: blogs[index]),
+              ),
+            ),
     );
   }
 }
