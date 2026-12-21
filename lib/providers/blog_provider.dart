@@ -28,4 +28,9 @@ class BlogProvider extends ChangeNotifier {
     await _repository.addBlog(title: title, content: content);
     await loadBlogs();
   }
+
+  Future<void> toggleLike(Blog blog) async {
+    await _repository.toggleLike(blog.id);
+    await loadBlogs();
+  }
 }

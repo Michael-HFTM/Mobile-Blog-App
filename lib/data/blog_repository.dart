@@ -21,7 +21,17 @@ class BlogRepository {
         createdAt: DateTime.now(),
         likes: 0,
         comments: 0,
+        likedByMe: false,
       ),
+    );
+  }
+
+  Future<void> toggleLike(int id) async {
+    final i = _blogs.indexWhere((b) => b.id == id);
+    final blog = _blogs[i];
+    _blogs[i] = blog.copyWith(
+      likedByMe: !blog.likedByMe,
+      likes: blog.likes + (blog.likedByMe ? -1 : 1),
     );
   }
 }
