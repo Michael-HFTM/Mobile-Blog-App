@@ -107,4 +107,57 @@ void main() {
     verify(() => repository.toggleLike(blog)).called(1);
     expect(provider.blogs.single.likedByMe, true);
   });
+
+  test('a failed load keeps the old list and reports the error', () async {
+    final provider = await loadedProvider();
+    final error = Exception("offline");
+    when(() => repository.getBlogs()).thenThrow(error);
+
+    await provider.loadBlogs();
+    expect(provider.error, error);
+    expect(provider.isLoading, false);
+    expect(provider.blogs, hasLength(1));
+
+    when(() => repository.getBlogs()).thenAnswer((_) async => []);
+    await provider.loadBlogs();
+    expect(provider.error, isNull);
+  });
+
+  test('loadEntry keeps the full post until it is changed or deleted', () async {
+    when(() => repository.getBlog(1)).thenAnswer((_) async => testEntry(id: 1));
+    when(
+      () => repository.updateBlog(
+        id: any(named: "id"),
+        title: any(named: "title"),
+        content: any(named: "content"),
+      ),
+    ).thenAnswer((_) async {});
+    when(() => repository.deleteBlog(any())).thenAnswer((_) async {});
+    final provider = await loadedProvider();
+    expect(provider.entry(1), isNull);
+
+    await provider.loadEntry(1);
+    expect(provider.entry(1)?.content, "Der ganze Text");
+
+    await provider.updateBlog(testBlog(id: 1), title: "Neu", content: "Neu");
+    expect(provider.entry(1), isNull); // outdated, loaded again when needed
+
+    await provider.loadEntry(1);
+    await provider.deleteBlog(testBlog(id: 1));
+    expect(provider.entry(1), isNull);
+  });
+
+  test('failed changes are passed on and do not reload', () async {
+    when(
+      () => repository.addBlog(
+        title: any(named: "title"),
+        content: any(named: "content"),
+      ),
+    ).thenThrow(Exception("401"));
+    final provider = await loadedProvider();
+    clearInteractions(repository);
+
+    await expectLater(provider.addBlog(title: "Neu", content: "Hallo"), throwsException);
+    verifyNever(() => repository.getBlogs());
+  });
 }

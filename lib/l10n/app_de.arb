@@ -28,5 +28,11 @@
   "language": "Sprache",
   "system": "System",
   "languageGerman": "Deutsch",
-  "languageEnglish": "English"
+  "languageEnglish": "English",
+  "loadFailed": "Die Beiträge konnten nicht geladen werden.",
+  "postLoadFailed": "Dieser Beitrag konnte nicht geladen werden.",
+  "retry": "Erneut versuchen",
+  "noPosts": "Noch keine Beiträge.",
+  "actionFailed": "Das hat nicht geklappt. Bitte versuche es nochmal.",
+  "loginRequired": "Dafür musst du angemeldet sein."
 }

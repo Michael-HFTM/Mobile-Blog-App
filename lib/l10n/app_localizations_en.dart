@@ -112,4 +112,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageEnglish => 'English';
+
+  @override
+  String get loadFailed => 'Posts could not be loaded.';
+
+  @override
+  String get postLoadFailed => 'This post could not be loaded.';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get noPosts => 'No posts yet.';
+
+  @override
+  String get actionFailed => 'That didn\'t work. Please try again.';
+
+  @override
+  String get loginRequired => 'Please log in to do that.';
 }
