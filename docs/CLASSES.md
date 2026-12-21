@@ -125,3 +125,4 @@ verwendet.
 | `when` / `verify` | *(mocktail)* `when(() => …).thenAnswer(…)` legt das Verhalten eines Mocks fest, `verify(() => …)` prüft, ob ein Aufruf stattfand. |
 | `testWidgets`     | *(flutter_test)* Test, der Widgets in einer Test-Umgebung aufbaut und bedient (`tester.tap`, `pumpAndSettle`). |
 | `InMemorySharedPreferencesAsync` | *(shared_preferences_platform_interface)* Speicher im Arbeitsspeicher statt auf dem Gerät, damit jeder Test mit leeren Einstellungen startet. |
+| `IntegrationTestWidgetsFlutterBinding` | *(integration_test)* Lässt `testWidgets` auf einem echten Gerät oder Emulator laufen statt in der Test-Umgebung. |
