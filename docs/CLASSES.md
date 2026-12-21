@@ -9,7 +9,8 @@ der Entwicklung ergänzt.
 |---------------------------|---------------------------------------------------------------------------------------------------|
 | `AlertDialog`             | Standard-Dialog mit Titel, Inhalt und Aktions-Buttons.                                            |
 | `AppBar`                  | Titelleiste oben auf einer Seite, optional mit Aktions-Buttons.                                   |
-| `ChangeNotifierProvider`  | *(provider)* Stellt ein `ChangeNotifier`-Objekt (hier `BlogProvider`) im Baum bereit und ruft bei Bedarf `dispose()` auf. |
+| `ChangeNotifierProvider`  | *(provider)* Stellt ein `ChangeNotifier`-Objekt (hier `BlogProvider`) im Baum bereit und ruft bei Bedarf `dispose()` auf. `ChangeNotifierProvider.value` stellt ein bereits erstelltes Objekt bereit (hier `AppSettings`), ohne es freizugeben. |
+| `Consumer`                | *(provider)* Baut sein Kind neu, sobald sich das Objekt ändert. Hier baut es `MaterialApp.router` bei Theme- oder Sprachwechsel neu. |
 | `CircularProgressIndicator` | Drehender Ladekreis, z. B. beim ersten Laden der Blogs.                                       |
 | `Card`                    | Karte mit abgerundeten Ecken und Schatten zum Gruppieren von Inhalt.                              |
 | `Column`                  | Ordnet Kinder vertikal untereinander an.                                                          |
@@ -26,6 +27,7 @@ der Entwicklung ergänzt.
 | `ListView`                | Scrollbare Liste mit fest übergebenen Kindern.                                                    |
 | `ListView.builder`        | Scrollbare Liste, die Einträge erst beim Sichtbarwerden baut.                                     |
 | `MaterialApp.router`      | Wurzel-Widget der App. Stellt Theme bereit und übergibt die Navigation an einen Router.           |
+| `MultiProvider`           | *(provider)* Fasst mehrere Provider zusammen, statt sie zu verschachteln.                         |
 | `MediaQuery`              | Liefert Bildschirm- und Geräteinfos, z. B. die Breite über `MediaQuery.sizeOf(context)`.          |
 | `NavigationBar`           | Tab-Navigationsleiste unten (schmale Bildschirme).                                                |
 | `NavigationDestination`   | Ein Eintrag (Icon + Label) in der `NavigationBar`.                                                |
@@ -41,9 +43,8 @@ der Entwicklung ergänzt.
 | `Text`                    | Zeigt einen Text an.                                                                              |
 | `TextButton`              | Flacher Button mit Text, typisch in Dialogen.                                                     |
 | `TextFormField`           | Texteingabefeld mit Validierung.                                                                  |
-| `ThemeModeScope`          | *(eigenes Widget)* `InheritedNotifier`, der den gewählten `ThemeMode` unterhalb von `MainApp` bereitstellt. |
+| `Title`                   | Setzt den App-Titel für das Betriebssystem. `MaterialApp` erzeugt ihn aus `onGenerateTitle`.      |
 | `Theme`                   | Stellt das `ThemeData` im Baum bereit. Abruf mit `Theme.of(context)`.                             |
-| `ValueListenableBuilder`  | Baut sein Kind neu, sobald sich der Wert eines `ValueNotifier` ändert.                            |
 | `VerticalDivider`         | Senkrechte Trennlinie.                                                                            |
 
 ## Weitere Klassen (keine Widgets)
@@ -70,8 +71,8 @@ verwendet.
 | `State`                 | Veränderlicher Zustand eines `StatefulWidget`. `initState()` läuft einmal beim Erstellen (z. B. Daten laden), `setState()` löst einen Neuaufbau aus. |
 | `BuildContext.watch` / `read` | *(provider)* `context.watch<T>()` abonniert das Objekt (Neuaufbau bei `notifyListeners()`), `context.read<T>()` greift einmalig zu, z. B. in `onPressed`. |
 | `ChangeNotifier`        | *(Flutter)* Hält Zustand und benachrichtigt Zuhörer mit `notifyListeners()`.                  |
-| `InheritedNotifier`     | Basisklasse für Widgets, die einen Notifier im Baum bereitstellen und Leser bei Änderung neu bauen. |
-| `ValueNotifier`         | Hält einen Wert und benachrichtigt Zuhörer bei Änderung. Muss in `dispose()` freigegeben werden. |
+| `AppSettings`           | *(eigene Klasse)* `ChangeNotifier` mit dem gewählten `ThemeMode` und der Sprache (`locale`, `null` = Systemsprache). Speichert beides mit `SharedPreferencesWithCache`. |
+| `SharedPreferencesWithCache` | *(shared_preferences)* Speichert einfache Werte dauerhaft auf dem Gerät. Liest synchron aus einem Cache, die erlaubten Schlüssel stehen in einer `allowList`. |
 
 ### Daten
 
@@ -107,6 +108,15 @@ verwendet.
 | `ThemeMode`     | Wählt zwischen hellem, dunklem oder System-Theme (`MaterialApp.themeMode`).                               |
 | `ThemeData`     | Gesamtes Theme der App (Farben, Schriften, Komponenten-Themes). Wird an `MaterialApp` übergeben.          |
 
+### Internationalisierung
+
+| Klasse                        | Funktion                                                                                     |
+|-------------------------------|----------------------------------------------------------------------------------------------|
+| `AppLocalizations`            | *(generiert)* Aus `lib/l10n/app_*.arb` erzeugte Texte. Abruf mit `AppLocalizations.of(context).save`. Platzhalter wie Datum und Zahlen werden passend zur Sprache formatiert. |
+| `GlobalMaterialLocalizations` | *(material_ui)* Übersetzungen der Material-Widgets (z. B. Tooltip „Zurück“). Eingebunden über `GlobalMaterialLocalizations.delegates`. |
+| `Locale`                      | Eine Sprache, z. B. `Locale("de")`. `MaterialApp.locale = null` folgt der Systemsprache.     |
+| `LocalizationsDelegate`       | Lädt die Texte für eine Sprache. `MaterialApp.localizationsDelegates` listet alle Delegates. |
+
 ### Tests
 
 | Klasse / Funktion | Funktion                                                                                                  |
@@ -114,3 +124,4 @@ verwendet.
 | `Mock`            | *(mocktail)* Basisklasse für Mocks. `class MockX extends Mock implements X {}` ersetzt eine echte Abhängigkeit. |
 | `when` / `verify` | *(mocktail)* `when(() => …).thenAnswer(…)` legt das Verhalten eines Mocks fest, `verify(() => …)` prüft, ob ein Aufruf stattfand. |
 | `testWidgets`     | *(flutter_test)* Test, der Widgets in einer Test-Umgebung aufbaut und bedient (`tester.tap`, `pumpAndSettle`). |
+| `InMemorySharedPreferencesAsync` | *(shared_preferences_platform_interface)* Speicher im Arbeitsspeicher statt auf dem Gerät, damit jeder Test mit leeren Einstellungen startet. |
