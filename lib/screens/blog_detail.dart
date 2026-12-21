@@ -1,15 +1,16 @@
 import 'package:blog_app/models/blog.dart';
+import 'package:blog_app/providers/blog_provider.dart';
 import 'package:blog_app/router/app_routes.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class BlogDetail extends StatelessWidget {
-  const BlogDetail({super.key, required this.blogList, required this.index});
+  const BlogDetail({super.key, required this.id});
 
-  final int index;
-  final List<Blog> blogList;
+  final int id;
 
-  void _goTo(BuildContext context, int index) {
+  void _goTo(BuildContext context, List<Blog> blogList, int index) {
     // go() rebuilds the stack as list -> detail, so "back" always returns to the list
     context.go(AppRoutes.toBlogDetail(blogList[index].id));
   }
@@ -38,6 +39,8 @@ class BlogDetail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final blogList = context.watch<BlogProvider>().blogs;
+    final index = blogList.indexWhere((b) => b.id == id);
     final blog = blogList[index];
     final textTheme = Theme.of(context).textTheme;
     final hasPrevious = index > 0;
@@ -74,13 +77,13 @@ class BlogDetail extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             IconButton(
-              onPressed: hasPrevious ? () => _goTo(context, index - 1) : null,
+              onPressed: hasPrevious ? () => _goTo(context, blogList, index - 1) : null,
               icon: const Icon(Icons.chevron_left),
               tooltip: "Vorheriger Blog",
             ),
             Text("${index + 1} / ${blogList.length}", style: textTheme.labelLarge),
             IconButton(
-              onPressed: hasNext ? () => _goTo(context, index + 1) : null,
+              onPressed: hasNext ? () => _goTo(context, blogList, index + 1) : null,
               icon: const Icon(Icons.chevron_right),
               tooltip: "Nächster Blog",
             ),

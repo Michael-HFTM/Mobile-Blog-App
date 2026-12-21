@@ -1,8 +1,9 @@
-import 'package:blog_app/data/blog_repository.dart';
 import 'package:blog_app/models/blog.dart';
+import 'package:blog_app/providers/blog_provider.dart';
 import 'package:blog_app/router/app_routes.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 // Create (blog == null) and edit share one screen.
 class BlogEditor extends StatefulWidget {
@@ -32,7 +33,8 @@ class _BlogEditorState extends State<BlogEditor> {
       context.pop();
       return;
     }
-    BlogRepository.instance.addBlog(title: _title, content: _content);
+    context.read<BlogProvider>().addBlog(title: _title, content: _content);
+    form.reset(); // the tab keeps its state, so start with an empty form next time
     context.go(AppRoutes.home);
   }
 

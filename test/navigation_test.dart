@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   testWidgets('list -> detail, next/previous, back to list', (tester) async {
     await tester.pumpWidget(const MainApp());
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text("Flutter Grundlagen"));
     await tester.pumpAndSettle();
@@ -26,6 +27,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(const MainApp());
+    await tester.pumpAndSettle();
     expect(find.byType(NavigationBar), findsOneWidget);
 
     await tester.tap(find.text("Einstellungen"));
@@ -62,6 +64,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(const MainApp());
+    await tester.pumpAndSettle();
     expect(find.byType(NavigationRail), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
   });

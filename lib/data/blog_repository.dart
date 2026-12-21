@@ -9,9 +9,9 @@ class BlogRepository {
 
   final _blogs = [...sampleBlogs];
 
-  List<Blog> getBlogs() => List.of(_blogs);
+  Future<List<Blog>> getBlogs() async => List.of(_blogs);
 
-  void addBlog({required String title, required String content}) {
+  Future<void> addBlog({required String title, required String content}) async {
     _blogs.add(
       Blog(
         id: _blogs.isEmpty ? 1 : _blogs.last.id + 1,
