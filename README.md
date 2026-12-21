@@ -2,8 +2,9 @@
 
 Flutter client for a blog backend, developed in the **Mobile Computing** module at HFTM.
 
-> **Status:** Posts are kept in memory, starting with sample data
-> (`lib/data/sample_blogs.dart`); they are not connected to the backend yet.
+> **Status:** Posts are loaded from the blog backend. Reading works without login; creating,
+> editing, deleting and liking need a Keycloak login, which is not built in yet (the backend answers
+> with 401 and the app asks to log in).
 > The data structure already matches the `GET /entries` endpoint of the blog backend.
 
 ## Features
@@ -15,6 +16,18 @@ Flutter client for a blog backend, developed in the **Mobile Computing** module 
 - **Internationalization:** German and English, texts in ARB files, dates and numbers formatted per language
 - **Responsive layout:** `NavigationBar` at the bottom on narrow screens, `NavigationRail` on the side from 600 px width
 - **Deep links** via `go_router`, e.g. `/blog/2` or `/blog/2/edit`
+
+## Backend
+
+The app uses the blog backend at
+`https://d-cap-blog-backend---v2.whitepond-b96fee4b.westeurope.azurecontainerapps.io`
+(Swagger UI under `/q/swagger-ui/`). Another backend can be set with:
+
+```bash
+flutter run --dart-define=BLOG_API_URL=http://10.0.2.2:8080
+```
+
+Tests never use the network: they run with the sample data in memory or a mocked HTTP client.
 
 ## Requirements
 
@@ -59,10 +72,15 @@ lib/
 ├── data/
 │   ├── blog_repository.dart          # Access point for blog data
 │   ├── blog_data_source.dart         # Interface for data sources
+│   ├── blog_api_data_source.dart     # Data source for the blog backend
+│   ├── blog_api_exception.dart       # Error status from the backend
+│   ├── api_config.dart               # Backend URL
 │   ├── in_memory_blog_data_source.dart # Keeps blogs in memory
-│   └── sample_blogs.dart             # Sample data
+│   └── sample_blogs.dart             # Sample data for tests
 ├── l10n/                   # ARB files and generated AppLocalizations
-├── models/blog.dart        # Blog model incl. fromJson
+├── models/
+│   ├── blog.dart           # Post in the list (preview)
+│   └── blog_entry.dart     # Full post
 ├── providers/blog_provider.dart # State of the blog list
 ├── router/
 │   ├── app_routes.dart     # Path constants and helpers
@@ -73,8 +91,9 @@ lib/
 │   ├── blog_editor.dart    # Create / edit
 │   └── settings.dart       # Settings
 ├── settings/app_settings.dart # Theme and language, saved on the device
-└── theme/
-    └── app_theme.dart      # Light and dark theme (font: Inter)
+├── theme/
+│   └── app_theme.dart      # Light and dark theme (font: Inter)
+└── widgets/                # Shared widgets (loading the full post, error messages)
 test/                       # Unit and widget tests, same folders as lib/
 integration_test/           # End-to-end flow on a device or emulator
 docs/CLASSES.md             # Overview of the widgets and classes used
@@ -100,6 +119,7 @@ back to the list.
 | `go_router`               | Declarative routing              |
 | `material_ui`             | Material widgets                 |
 | `provider`                | State management                 |
+| `http`                    | Requests to the blog backend     |
 | `flutter_localizations`, `intl` | Translations, date and number formatting |
 | `shared_preferences`      | Saves theme and language         |
 | `flutter_lints`           | Lint rules (dev)                 |
