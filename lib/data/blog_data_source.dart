@@ -8,5 +8,7 @@ abstract interface class BlogDataSource {
 
   Future<void> updateBlog(int id, {required String title, required String content});
 
+  Future<void> deleteBlog(int id);
+
   Future<void> setLiked(int id, {required bool liked});
 }

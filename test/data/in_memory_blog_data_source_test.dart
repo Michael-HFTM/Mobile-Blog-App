@@ -43,6 +43,12 @@ void main() {
     expect(blog.contentPreview, "Neuer Inhalt");
   });
 
+  test('deleteBlog removes the blog', () async {
+    final dataSource = InMemoryBlogDataSource([testBlog(id: 1), testBlog(id: 2)]);
+    await dataSource.deleteBlog(1);
+    expect((await dataSource.fetchBlogs()).map((b) => b.id), [2]);
+  });
+
   test('setLiked adds and removes a like only once', () async {
     final dataSource = InMemoryBlogDataSource([testBlog(id: 1, likes: 4)]);
 
@@ -62,5 +68,6 @@ void main() {
     final dataSource = InMemoryBlogDataSource([]);
     expect(() => dataSource.updateBlog(99, title: "x", content: "y"), throwsArgumentError);
     expect(() => dataSource.setLiked(99, liked: true), throwsArgumentError);
+    expect(() => dataSource.deleteBlog(99), throwsArgumentError);
   });
 }

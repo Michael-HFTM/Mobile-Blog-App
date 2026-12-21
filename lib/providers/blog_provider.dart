@@ -34,6 +34,11 @@ class BlogProvider extends ChangeNotifier {
     await loadBlogs();
   }
 
+  Future<void> deleteBlog(Blog blog) async {
+    await _repository.deleteBlog(blog.id);
+    await loadBlogs();
+  }
+
   Future<void> toggleLike(Blog blog) async {
     await _repository.toggleLike(blog);
     await loadBlogs();

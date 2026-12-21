@@ -15,5 +15,7 @@ class BlogRepository {
   Future<void> updateBlog({required int id, required String title, required String content}) =>
       _dataSource.updateBlog(id, title: title, content: content);
 
+  Future<void> deleteBlog(int id) => _dataSource.deleteBlog(id);
+
   Future<void> toggleLike(Blog blog) => _dataSource.setLiked(blog.id, liked: !blog.likedByMe);
 }

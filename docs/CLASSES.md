@@ -78,9 +78,9 @@ verwendet.
 | Klasse           | Funktion                                                                                                   |
 |------------------|------------------------------------------------------------------------------------------------------------|
 | `Blog`           | *(eigene Klasse)* Ein Blog-Eintrag, wie ihn das Backend unter `GET /entries` liefert.                      |
-| `BlogProvider`   | *(eigene Klasse)* Bekommt das `BlogRepository` per Konstruktor. `ChangeNotifier` mit dem appweiten Zustand der Blog-Liste (`blogs`, `isLoading`). Lädt beim Start, nach Hinzufügen, Bearbeiten, Liken und Herunterziehen neu. |
-| `BlogDataSource` | *(eigenes Interface)* Datenquelle für Blogs (`fetchBlogs`, `createBlog`, `updateBlog`, `setLiked`). Wird vom Repository verwendet und lässt sich austauschen (Speicher, später Backend). |
-| `BlogRepository` | *(eigene Klasse)* Einziger Zugriffspunkt auf Blog-Daten für den State. Bekommt eine `BlogDataSource` per Konstruktor. `getBlogs()`, `addBlog()`, `updateBlog()`, `toggleLike()` (entscheidet anhand von `likedByMe`, ob geliked oder entliked wird). |
+| `BlogProvider`   | *(eigene Klasse)* Bekommt das `BlogRepository` per Konstruktor. `ChangeNotifier` mit dem appweiten Zustand der Blog-Liste (`blogs`, `isLoading`). Lädt beim Start, nach Hinzufügen, Bearbeiten, Löschen, Liken und Herunterziehen neu. |
+| `BlogDataSource` | *(eigenes Interface)* Datenquelle für Blogs (`fetchBlogs`, `createBlog`, `updateBlog`, `deleteBlog`, `setLiked`). Wird vom Repository verwendet und lässt sich austauschen (Speicher, später Backend). |
+| `BlogRepository` | *(eigene Klasse)* Einziger Zugriffspunkt auf Blog-Daten für den State. Bekommt eine `BlogDataSource` per Konstruktor. `getBlogs()`, `addBlog()`, `updateBlog()`, `deleteBlog()`, `toggleLike()` (entscheidet anhand von `likedByMe`, ob geliked oder entliked wird). |
 | `InMemoryBlogDataSource` | *(eigene Klasse)* `BlogDataSource`, die die Blogs im Speicher hält. Startet mit den Beispieldaten aus `sample_blogs.dart`. |
 
 ### Darstellung und Allgemeines
