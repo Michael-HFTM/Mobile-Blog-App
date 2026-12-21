@@ -54,19 +54,25 @@ verwendet.
 | `GoRouter`            | Router-Konfiguration mit Start-URL und allen Routen. Wird an `MaterialApp.router` übergeben.                   |
 | `GoRoute`             | Verbindet einen URL-Pfad mit einem `builder`, der die Seite erzeugt. Verschachtelte Routen bilden einen Stack. |
 | `GoRouterState`       | Infos zur aktuellen Route, z. B. Pfad-Parameter wie `:id`.                                                     |
-| `StatefulShellRoute`  | Route mit gemeinsamem Rahmen (z. B. Navigationsleiste) um mehrere Tabs, die ihren Zustand behalten.            |
+| `StatefulShellRoute`  | Route mit gemeinsamem Rahmen (z. B. Navigationsleiste) um mehrere Tabs. Hier ist nur der aktive Tab im Baum, damit z. B. `Home` beim Tab-Wechsel neu erstellt wird. |
 | `StatefulShellBranch` | Ein Tab innerhalb einer `StatefulShellRoute` mit eigenem Navigations-Stack.                                    |
 
 ### Formulare und Zustand
 
 | Klasse                  | Funktion                                                                                       |
 |-------------------------|------------------------------------------------------------------------------------------------|
-| `FormState`             | Zustand eines `Form`. Mit `validate()` werden alle Felder geprüft.                             |
+| `FormState`             | Zustand eines `Form`. `validate()` prüft alle Felder, `save()` ruft `onSaved` aller Felder auf. |
 | `GlobalKey`             | Eindeutiger Schlüssel, über den man auf den `State` eines Widgets zugreift (hier `FormState`). |
-| `State`                 | Veränderlicher Zustand eines `StatefulWidget`. Mit `setState()` wird ein Neuaufbau ausgelöst.  |
-| `TextEditingController` | Liest und setzt den Text eines Eingabefelds. Muss in `dispose()` freigegeben werden.           |
+| `State`                 | Veränderlicher Zustand eines `StatefulWidget`. `initState()` läuft einmal beim Erstellen (z. B. Daten laden), `setState()` löst einen Neuaufbau aus. |
 | `InheritedNotifier`     | Basisklasse für Widgets, die einen Notifier im Baum bereitstellen und Leser bei Änderung neu bauen. |
 | `ValueNotifier`         | Hält einen Wert und benachrichtigt Zuhörer bei Änderung. Muss in `dispose()` freigegeben werden. |
+
+### Daten
+
+| Klasse           | Funktion                                                                                                   |
+|------------------|------------------------------------------------------------------------------------------------------------|
+| `Blog`           | *(eigene Klasse)* Ein Blog-Eintrag, wie ihn das Backend unter `GET /entries` liefert.                      |
+| `BlogRepository` | *(eigene Klasse)* Hält die Blogs im Speicher. `getBlogs()` liefert die Liste, `addBlog()` fügt einen hinzu. |
 
 ### Darstellung und Allgemeines
 
