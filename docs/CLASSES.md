@@ -38,7 +38,7 @@ der Entwicklung ergänzt.
 | `Row`                     | Ordnet Kinder horizontal nebeneinander an.                                                        |
 | `SafeArea`                | Hält Inhalt von Systembereichen fern (Notch, Gestenleiste).                                       |
 | `ScaffoldMessenger`       | Zeigt `SnackBar`s an, auch über Seitenwechsel hinweg (z. B. nach dem Löschen auf der Liste). |
-| `SegmentedButton`         | Leiste mit nebeneinanderliegenden Optionen (`ButtonSegment`), hier für Design und Sprache.        |
+| `SegmentedButton`         | Leiste mit nebeneinanderliegenden Optionen (`ButtonSegment`), hier für Design, Sprache und Datenquelle.        |
 | `Scaffold`                | Grundgerüst einer Seite mit Plätzen für AppBar, Inhalt und untere Leiste.                         |
 | `SnackBar`                | Kurze Meldung am unteren Rand, hier für fehlgeschlagene Aktionen.                                 |
 | `SizedBox`                | Box mit fester Größe, meist als Abstandhalter genutzt.                                            |
@@ -76,7 +76,7 @@ verwendet.
 | `State`                 | Veränderlicher Zustand eines `StatefulWidget`. `initState()` läuft einmal beim Erstellen (z. B. Daten laden), `setState()` löst einen Neuaufbau aus. |
 | `BuildContext.watch` / `read` | *(provider)* `context.watch<T>()` abonniert das Objekt (Neuaufbau bei `notifyListeners()`), `context.read<T>()` greift einmalig zu, z. B. in `onPressed`. |
 | `ChangeNotifier`        | *(Flutter)* Hält Zustand und benachrichtigt Zuhörer mit `notifyListeners()`.                  |
-| `AppSettings`           | *(eigene Klasse)* `ChangeNotifier` mit dem gewählten `ThemeMode` und der Sprache (`locale`, `null` = Systemsprache). Speichert beides mit `SharedPreferencesWithCache`. |
+| `AppSettings`           | *(eigene Klasse)* `ChangeNotifier` mit dem gewählten `ThemeMode`, der Sprache (`locale`, `null` = Systemsprache) und der Datenquelle (`useBackend`: Backend oder Beispieldaten). Speichert beides mit `SharedPreferencesWithCache`. |
 | `SharedPreferencesWithCache` | *(shared_preferences)* Speichert einfache Werte dauerhaft auf dem Gerät. Liest synchron aus einem Cache, die erlaubten Schlüssel stehen in einer `allowList`. |
 
 ### Daten
@@ -84,7 +84,7 @@ verwendet.
 | Klasse           | Funktion                                                                                                   |
 |------------------|------------------------------------------------------------------------------------------------------------|
 | `Blog`           | *(eigene Klasse)* Ein Blog-Eintrag, wie ihn das Backend unter `GET /entries` liefert.                      |
-| `BlogProvider`   | *(eigene Klasse)* Bekommt das `BlogRepository` per Konstruktor. `ChangeNotifier` mit dem appweiten Zustand der Blog-Liste (`blogs`, `isLoading`, `error`) und den geladenen vollen Beiträgen (`entry(id)`, `loadEntry`). Lädt beim Start, nach Hinzufügen, Bearbeiten, Löschen, Liken und Herunterziehen neu. |
+| `BlogProvider`   | *(eigene Klasse)* Bekommt das `BlogRepository` per Konstruktor. `ChangeNotifier` mit dem appweiten Zustand der Blog-Liste (`blogs`, `isLoading`, `error`) und den geladenen vollen Beiträgen (`entry(id)`, `loadEntry`). `useRepository` wechselt die Datenquelle; Antworten der alten Datenquelle werden danach verworfen. Lädt beim Start, nach Hinzufügen, Bearbeiten, Löschen, Liken und Herunterziehen neu. |
 | `BlogDataSource` | *(eigenes Interface)* Datenquelle für Blogs (`fetchBlogs`, `fetchBlog`, `createBlog`, `updateBlog`, `deleteBlog`, `setLiked`). Wird vom Repository verwendet und lässt sich austauschen (Backend, Speicher). |
 | `BlogApiDataSource` | *(eigene Klasse)* `BlogDataSource` für das Blog-Backend (`/entries`) mit `http.Client`. Hängt ein Bearer-Token an, sobald eines da ist, und wirft bei Fehlerstatus eine `BlogApiException`. |
 | `BlogApiException` | *(eigene Klasse)* Fehlerstatus vom Backend. `isUnauthorized` ist bei 401 wahr (nicht angemeldet). |
