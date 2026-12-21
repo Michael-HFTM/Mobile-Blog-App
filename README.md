@@ -2,17 +2,18 @@
 
 Flutter client for a blog backend, developed in the **Mobile Computing** module at HFTM.
 
-> **Status:** Posts are loaded from the blog backend. Reading works without login; creating,
+> **Status:** The app starts with sample data kept in memory (reset on restart); the backend can be
+> chosen in the settings. Reading from the backend works without login; creating,
 > editing, deleting and liking need a Keycloak login, which is not built in yet (the backend answers
 > with 401 and the app asks to log in).
-> The data structure already matches the `GET /entries` endpoint of the blog backend.
 
 ## Features
 
 - **Blog list** with title, preview, author, date, likes and comment count
 - **Detail view** with previous/next navigation between posts, plus edit and delete (with confirmation dialog)
 - **Editor** for creating and editing posts with form validation
-- **Settings:** theme (system / light / dark) and language (system / German / English), both saved on the device
+- **Settings:** theme (system / light / dark), language (system / German / English) and data source
+  (sample data / backend), all saved on the device
 - **Internationalization:** German and English, texts in ARB files, dates and numbers formatted per language
 - **Responsive layout:** `NavigationBar` at the bottom on narrow screens, `NavigationRail` on the side from 600 px width
 - **Deep links** via `go_router`, e.g. `/blog/2` or `/blog/2/edit`
@@ -76,7 +77,7 @@ lib/
 │   ├── blog_api_exception.dart       # Error status from the backend
 │   ├── api_config.dart               # Backend URL
 │   ├── in_memory_blog_data_source.dart # Keeps blogs in memory
-│   └── sample_blogs.dart             # Sample data for tests
+│   └── sample_blogs.dart             # Sample data
 ├── l10n/                   # ARB files and generated AppLocalizations
 ├── models/
 │   ├── blog.dart           # Post in the list (preview)
