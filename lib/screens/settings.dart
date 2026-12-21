@@ -1,59 +1,54 @@
-import 'package:blog_app/theme/theme_mode_scope.dart';
+import 'package:blog_app/l10n/app_localizations.dart';
+import 'package:blog_app/settings/app_settings.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
-class Settings extends StatefulWidget {
+class Settings extends StatelessWidget {
   const Settings({super.key});
 
   @override
-  State<Settings> createState() => _SettingsState();
-}
-
-class _SettingsState extends State<Settings> {
-  // TODO: apply and persist the language. "" = follow system language.
-  String _locale = "";
-
-  @override
   Widget build(BuildContext context) {
-    final themeMode = ThemeModeScope.of(context);
+    final settings = context.watch<AppSettings>();
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text("Einstellungen")),
+      appBar: AppBar(title: Text(l10n.settings)),
       body: ListView(
         children: [
-          const _SectionTitle("Design"),
+          _SectionTitle(l10n.theme),
           SegmentedButton<ThemeMode>(
             expandedInsets: const EdgeInsets.symmetric(horizontal: 16),
-            segments: const [
+            segments: [
               ButtonSegment(
                 value: ThemeMode.system,
-                icon: Icon(Icons.brightness_auto),
-                label: Text("System"),
+                icon: const Icon(Icons.brightness_auto),
+                label: Text(l10n.system),
               ),
               ButtonSegment(
                 value: ThemeMode.light,
-                icon: Icon(Icons.light_mode),
-                label: Text("Hell"),
+                icon: const Icon(Icons.light_mode),
+                label: Text(l10n.themeLight),
               ),
               ButtonSegment(
                 value: ThemeMode.dark,
-                icon: Icon(Icons.dark_mode),
-                label: Text("Dunkel"),
+                icon: const Icon(Icons.dark_mode),
+                label: Text(l10n.themeDark),
               ),
             ],
-            selected: {themeMode.value},
-            onSelectionChanged: (selection) => themeMode.value = selection.single,
+            selected: {settings.themeMode},
+            onSelectionChanged: (selection) => settings.setThemeMode(selection.single),
           ),
           const SizedBox(height: 8),
-          const _SectionTitle("Sprache"),
-          SegmentedButton<String>(
+          _SectionTitle(l10n.language),
+          SegmentedButton<Locale?>(
             expandedInsets: const EdgeInsets.symmetric(horizontal: 16),
-            segments: const [
-              ButtonSegment(value: "", label: Text("System")),
-              ButtonSegment(value: "de", label: Text("Deutsch")),
-              ButtonSegment(value: "en", label: Text("English")),
+            segments: [
+              ButtonSegment(value: null, label: Text(l10n.system)),
+              ButtonSegment(value: const Locale("de"), label: Text(l10n.languageGerman)),
+              ButtonSegment(value: const Locale("en"), label: Text(l10n.languageEnglish)),
             ],
-            selected: {_locale},
-            onSelectionChanged: (selection) => setState(() => _locale = selection.single),
+            selected: {settings.locale},
+            onSelectionChanged: (selection) => settings.setLocale(selection.single),
           ),
         ],
       ),

@@ -1,3 +1,4 @@
+import 'package:blog_app/l10n/app_localizations.dart';
 import 'package:blog_app/models/blog.dart';
 import 'package:blog_app/providers/blog_provider.dart';
 import 'package:blog_app/router/app_routes.dart';
@@ -16,20 +17,15 @@ class BlogDetail extends StatelessWidget {
   }
 
   Future<void> _confirmDelete(BuildContext context, Blog blog) async {
+    final l10n = AppLocalizations.of(context);
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text("Beitrag löschen?"),
-        content: const Text("Dieser Beitrag wird endgültig gelöscht."),
+        title: Text(l10n.deletePostTitle),
+        content: Text(l10n.deletePostMessage),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: const Text("Abbrechen"),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: const Text("Löschen"),
-          ),
+          TextButton(onPressed: () => Navigator.of(context).pop(false), child: Text(l10n.cancel)),
+          TextButton(onPressed: () => Navigator.of(context).pop(true), child: Text(l10n.delete)),
         ],
       ),
     );
@@ -48,6 +44,7 @@ class BlogDetail extends StatelessWidget {
     if (index == -1) return const Scaffold();
     final blog = blogList[index];
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context);
     final hasPrevious = index > 0;
     final hasNext = index + 1 < blogList.length;
 
@@ -58,13 +55,13 @@ class BlogDetail extends StatelessWidget {
           IconButton(
             onPressed: () => _confirmDelete(context, blog),
             icon: const Icon(Icons.delete),
-            tooltip: "Löschen",
+            tooltip: l10n.delete,
           ),
         ],
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => context.go(AppRoutes.toBlogEdit(blog.id)),
-        tooltip: "Bearbeiten",
+        tooltip: l10n.edit,
         child: const Icon(Icons.edit),
       ),
       body: ListView(
@@ -84,13 +81,13 @@ class BlogDetail extends StatelessWidget {
             IconButton(
               onPressed: hasPrevious ? () => _goTo(context, blogList, index - 1) : null,
               icon: const Icon(Icons.chevron_left),
-              tooltip: "Vorheriger Blog",
+              tooltip: l10n.previousPost,
             ),
-            Text("${index + 1} / ${blogList.length}", style: textTheme.labelLarge),
+            Text(l10n.postPosition(index + 1, blogList.length), style: textTheme.labelLarge),
             IconButton(
               onPressed: hasNext ? () => _goTo(context, blogList, index + 1) : null,
               icon: const Icon(Icons.chevron_right),
-              tooltip: "Nächster Blog",
+              tooltip: l10n.nextPost,
             ),
           ],
         ),
@@ -109,14 +106,12 @@ class BlogMeta extends StatelessWidget {
     final theme = Theme.of(context);
     final style = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
     final iconColor = theme.colorScheme.onSurfaceVariant;
+    final l10n = AppLocalizations.of(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          "${blog.author} · ${blog.createdAt.day}.${blog.createdAt.month}.${blog.createdAt.year}",
-          style: style,
-        ),
+        Text(l10n.authorAndDate(blog.author, blog.createdAt), style: style),
         const SizedBox(height: 4.0),
         Row(
           children: [
@@ -124,14 +119,14 @@ class BlogMeta extends StatelessWidget {
               onPressed: () => context.read<BlogProvider>().toggleLike(blog),
               icon: Icon(blog.likedByMe ? Icons.favorite : Icons.favorite_border, size: 16),
               color: blog.likedByMe ? theme.colorScheme.primary : iconColor,
-              tooltip: blog.likedByMe ? "Gefällt mir nicht mehr" : "Gefällt mir",
+              tooltip: blog.likedByMe ? l10n.unlike : l10n.like,
               visualDensity: VisualDensity.compact,
             ),
-            Text("${blog.likes}", style: style),
+            Text(l10n.count(blog.likes), style: style),
             const SizedBox(width: 16.0),
             Icon(Icons.comment_outlined, size: 16, color: iconColor),
             const SizedBox(width: 4.0),
-            Text("${blog.comments}", style: style),
+            Text(l10n.count(blog.comments), style: style),
           ],
         ),
       ],

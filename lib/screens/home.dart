@@ -1,3 +1,4 @@
+import 'package:blog_app/l10n/app_localizations.dart';
 import 'package:blog_app/models/blog.dart';
 import 'package:blog_app/providers/blog_provider.dart';
 import 'package:blog_app/screens/blog_detail.dart';
@@ -15,7 +16,7 @@ class Home extends StatelessWidget {
     final blogs = provider.blogs;
 
     return Scaffold(
-      appBar: AppBar(title: const Text("Blog")),
+      appBar: AppBar(title: Text(AppLocalizations.of(context).homeTitle)),
       // spinner only on the first load; later reloads keep the old list visible
       body: provider.isLoading && blogs.isEmpty
           ? const Center(child: CircularProgressIndicator())

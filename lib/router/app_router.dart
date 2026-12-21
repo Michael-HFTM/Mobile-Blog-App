@@ -1,3 +1,4 @@
+import 'package:blog_app/l10n/app_localizations.dart';
 import 'package:blog_app/models/blog.dart';
 import 'package:blog_app/providers/blog_provider.dart';
 import 'package:blog_app/screens/blog_detail.dart';
@@ -63,17 +64,18 @@ class ScaffoldWithNavBar extends StatelessWidget {
 
   final StatefulNavigationShell shell;
 
-  static const _items = [
-    (icon: Icons.list, label: "Blogs"),
-    (icon: Icons.add, label: "Neuer Beitrag"),
-    (icon: Icons.settings, label: "Einstellungen"),
-  ];
-
   // tapping the active tab again returns to that tab's start page
   void _select(int i) => shell.goBranch(i, initialLocation: i == shell.currentIndex);
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final items = [
+      (icon: Icons.list, label: l10n.blogs),
+      (icon: Icons.add, label: l10n.newPost),
+      (icon: Icons.settings, label: l10n.settings),
+    ];
+
     if (MediaQuery.sizeOf(context).width >= 600) {
       return Scaffold(
         body: Row(
@@ -83,7 +85,7 @@ class ScaffoldWithNavBar extends StatelessWidget {
               onDestinationSelected: _select,
               labelType: NavigationRailLabelType.all,
               destinations: [
-                for (final item in _items)
+                for (final item in items)
                   NavigationRailDestination(icon: Icon(item.icon), label: Text(item.label)),
               ],
             ),
@@ -99,8 +101,7 @@ class ScaffoldWithNavBar extends StatelessWidget {
         selectedIndex: shell.currentIndex,
         onDestinationSelected: _select,
         destinations: [
-          for (final item in _items)
-            NavigationDestination(icon: Icon(item.icon), label: item.label),
+          for (final item in items) NavigationDestination(icon: Icon(item.icon), label: item.label),
         ],
       ),
     );

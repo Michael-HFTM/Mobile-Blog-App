@@ -1,3 +1,4 @@
+import 'package:blog_app/l10n/app_localizations.dart';
 import 'package:blog_app/models/blog.dart';
 import 'package:blog_app/providers/blog_provider.dart';
 import 'package:blog_app/router/app_routes.dart';
@@ -21,7 +22,7 @@ class _BlogEditorState extends State<BlogEditor> {
   String _content = "";
 
   String? _required(String? value) =>
-      (value == null || value.trim().isEmpty) ? "Darf nicht leer sein" : null;
+      (value == null || value.trim().isEmpty) ? AppLocalizations.of(context).fieldRequired : null;
 
   void _save() {
     final form = _formKey.currentState!;
@@ -41,8 +42,10 @@ class _BlogEditorState extends State<BlogEditor> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
-      appBar: AppBar(title: Text(widget.blog == null ? "Neuer Beitrag" : "Beitrag bearbeiten")),
+      appBar: AppBar(title: Text(widget.blog == null ? l10n.newPost : l10n.editPost)),
       body: Form(
         key: _formKey,
         child: Column(
@@ -53,17 +56,14 @@ class _BlogEditorState extends State<BlogEditor> {
                 children: [
                   TextFormField(
                     initialValue: widget.blog?.title,
-                    decoration: const InputDecoration(labelText: "Titel"),
+                    decoration: InputDecoration(labelText: l10n.title),
                     validator: _required,
                     onSaved: (value) => _title = value!.trim(),
                   ),
                   const SizedBox(height: 16.0),
                   TextFormField(
                     initialValue: widget.blog?.contentPreview,
-                    decoration: const InputDecoration(
-                      labelText: "Inhalt",
-                      alignLabelWithHint: true,
-                    ),
+                    decoration: InputDecoration(labelText: l10n.content, alignLabelWithHint: true),
                     minLines: 8,
                     maxLines: null,
                     validator: _required,
@@ -79,7 +79,7 @@ class _BlogEditorState extends State<BlogEditor> {
                 padding: const EdgeInsets.all(16.0),
                 child: SizedBox(
                   width: double.infinity,
-                  child: FilledButton(onPressed: _save, child: const Text("Speichern")),
+                  child: FilledButton(onPressed: _save, child: Text(l10n.save)),
                 ),
               ),
             ),
