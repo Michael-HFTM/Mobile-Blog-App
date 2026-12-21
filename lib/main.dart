@@ -17,7 +17,7 @@ class MainApp extends StatefulWidget {
 class _MainAppState extends State<MainApp> {
   // one router per app instance, so each widget test starts on the list
   final _router = createRouter();
-  // chosen in the settings; not persisted yet, so every start follows the system
+  // TODO: persist the chosen theme mode
   final _themeMode = ValueNotifier(ThemeMode.system);
 
   @override
@@ -34,7 +34,7 @@ class _MainAppState extends State<MainApp> {
       child: ValueListenableBuilder(
         valueListenable: _themeMode,
         builder: (context, themeMode, _) => MaterialApp.router(
-          title: "Blog App", // web tab title and Android task switcher
+          title: "Blog App",
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: themeMode,

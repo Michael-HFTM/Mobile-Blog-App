@@ -9,7 +9,7 @@ class Settings extends StatefulWidget {
 }
 
 class _SettingsState extends State<Settings> {
-  // UI only: no effect, not persisted yet. "" = follow system language.
+  // TODO: apply and persist the language. "" = follow system language.
   String _locale = "";
 
   @override

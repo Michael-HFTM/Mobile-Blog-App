@@ -16,7 +16,7 @@ void main() {
 
     await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(find.text("ListView vs. Column"), findsOneWidget); // back on the list
+    expect(find.text("ListView vs. Column"), findsOneWidget);
     expect(find.text("2 / 3"), findsNothing);
   });
 
@@ -36,7 +36,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip("Speichern"));
     await tester.pump();
-    expect(find.text("Darf nicht leer sein"), findsNWidgets(2)); // empty form is rejected
+    expect(find.text("Darf nicht leer sein"), findsNWidgets(2));
 
     await tester.tap(find.text("Blogs"));
     await tester.pumpAndSettle();
@@ -52,7 +52,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(TextButton, "Löschen"));
     await tester.pumpAndSettle();
-    expect(find.text("1 / 3"), findsNothing); // back on the list
+    expect(find.text("1 / 3"), findsNothing);
     expect(find.text("Flutter Grundlagen"), findsOneWidget);
   });
 

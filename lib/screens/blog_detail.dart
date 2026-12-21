@@ -32,7 +32,7 @@ class BlogDetail extends StatelessWidget {
         ],
       ),
     );
-    // UI only: nothing is deleted yet, just return to the list
+    // TODO: delete the blog via the repository
     if (confirmed == true && context.mounted) context.go(AppRoutes.home);
   }
 
@@ -91,7 +91,6 @@ class BlogDetail extends StatelessWidget {
   }
 }
 
-// Author, date, likes and comment count; shared by list card and detail page.
 class BlogMeta extends StatelessWidget {
   const BlogMeta({super.key, required this.blog});
 
