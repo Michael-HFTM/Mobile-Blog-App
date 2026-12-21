@@ -1,6 +1,7 @@
 import 'package:blog_app/data/blog_data_source.dart';
 import 'package:blog_app/data/sample_blogs.dart';
 import 'package:blog_app/models/blog.dart';
+import 'package:blog_app/models/blog_entry.dart';
 
 /// Keeps the blogs in memory, starting with [sampleBlogs] unless other blogs are given.
 class InMemoryBlogDataSource implements BlogDataSource {
@@ -10,6 +11,19 @@ class InMemoryBlogDataSource implements BlogDataSource {
 
   @override
   Future<List<Blog>> fetchBlogs() async => List.of(_blogs);
+
+  /// The content is the preview, because the in-memory blogs only keep that.
+  @override
+  Future<BlogEntry> fetchBlog(int id) async {
+    final blog = _blogs[_indexOf(id)];
+    return BlogEntry(
+      id: blog.id,
+      title: blog.title,
+      content: blog.contentPreview,
+      author: blog.author,
+      createdAt: blog.createdAt,
+    );
+  }
 
   @override
   Future<void> createBlog({required String title, required String content}) async {

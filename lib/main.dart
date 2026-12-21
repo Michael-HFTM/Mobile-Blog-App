@@ -1,26 +1,28 @@
+import 'package:blog_app/data/api_config.dart';
+import 'package:blog_app/data/blog_api_data_source.dart';
 import 'package:blog_app/data/blog_repository.dart';
-import 'package:blog_app/data/in_memory_blog_data_source.dart';
 import 'package:blog_app/l10n/app_localizations.dart';
 import 'package:blog_app/providers/blog_provider.dart';
 import 'package:blog_app/router/app_router.dart';
 import 'package:blog_app/settings/app_settings.dart';
 import 'package:blog_app/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final settings = await AppSettings.load();
-  runApp(MainApp(settings: settings));
+  // TODO: pass the access token once the Keycloak login is in place
+  final repository = BlogRepository(BlogApiDataSource(client: http.Client(), baseUrl: blogApiUrl));
+  runApp(MainApp(settings: settings, repository: repository));
 }
 
 class MainApp extends StatefulWidget {
-  const MainApp({super.key, required this.settings, this.repository});
+  const MainApp({super.key, required this.settings, required this.repository});
 
   final AppSettings settings;
-
-  /// Defaults to in-memory sample data. Tests can pass their own repository.
-  final BlogRepository? repository;
+  final BlogRepository repository;
 
   @override
   State<MainApp> createState() => _MainAppState();
@@ -29,7 +31,6 @@ class MainApp extends StatefulWidget {
 class _MainAppState extends State<MainApp> {
   // one router per app instance, so each widget test starts on the list
   final _router = createRouter();
-  late final _repository = widget.repository ?? BlogRepository(InMemoryBlogDataSource());
 
   @override
   void dispose() {
@@ -41,7 +42,7 @@ class _MainAppState extends State<MainApp> {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => BlogProvider(_repository)),
+        ChangeNotifierProvider(create: (_) => BlogProvider(widget.repository)),
         // created outside, so the provider must not dispose it
         ChangeNotifierProvider.value(value: widget.settings),
       ],
