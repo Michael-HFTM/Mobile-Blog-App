@@ -266,6 +266,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'English'**
   String get languageEnglish;
+
+  /// Shown when the blog list could not be loaded
+  ///
+  /// In en, this message translates to:
+  /// **'Posts could not be loaded.'**
+  String get loadFailed;
+
+  /// Shown when the full post could not be loaded
+  ///
+  /// In en, this message translates to:
+  /// **'This post could not be loaded.'**
+  String get postLoadFailed;
+
+  /// Button to retry loading
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retry;
+
+  /// Shown when the blog list is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No posts yet.'**
+  String get noPosts;
+
+  /// Shown when saving, deleting or liking failed
+  ///
+  /// In en, this message translates to:
+  /// **'That didn\'t work. Please try again.'**
+  String get actionFailed;
+
+  /// Shown when the backend requires a login
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in to do that.'**
+  String get loginRequired;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

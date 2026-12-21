@@ -1,76 +1,168 @@
 {
   "@@locale": "en",
   "appTitle": "Blog App",
-  "@appTitle": {"description": "App name shown by the operating system"},
+  "@appTitle": {
+    "description": "App name shown by the operating system"
+  },
   "blogs": "Blogs",
-  "@blogs": {"description": "Navigation label for the blog list"},
+  "@blogs": {
+    "description": "Navigation label for the blog list"
+  },
   "homeTitle": "Blog",
-  "@homeTitle": {"description": "Title of the blog list page"},
+  "@homeTitle": {
+    "description": "Title of the blog list page"
+  },
   "newPost": "New post",
-  "@newPost": {"description": "Navigation label and title of the editor for a new post"},
+  "@newPost": {
+    "description": "Navigation label and title of the editor for a new post"
+  },
   "editPost": "Edit post",
-  "@editPost": {"description": "Title of the editor for an existing post"},
+  "@editPost": {
+    "description": "Title of the editor for an existing post"
+  },
   "settings": "Settings",
-  "@settings": {"description": "Navigation label and title of the settings page"},
+  "@settings": {
+    "description": "Navigation label and title of the settings page"
+  },
   "edit": "Edit",
-  "@edit": {"description": "Tooltip of the edit button"},
+  "@edit": {
+    "description": "Tooltip of the edit button"
+  },
   "delete": "Delete",
-  "@delete": {"description": "Tooltip of the delete button and confirm button of the delete dialog"},
+  "@delete": {
+    "description": "Tooltip of the delete button and confirm button of the delete dialog"
+  },
   "cancel": "Cancel",
-  "@cancel": {"description": "Cancel button of a dialog"},
+  "@cancel": {
+    "description": "Cancel button of a dialog"
+  },
   "save": "Save",
-  "@save": {"description": "Save button of the editor"},
+  "@save": {
+    "description": "Save button of the editor"
+  },
   "deletePostTitle": "Delete post?",
-  "@deletePostTitle": {"description": "Title of the delete confirmation dialog"},
+  "@deletePostTitle": {
+    "description": "Title of the delete confirmation dialog"
+  },
   "deletePostMessage": "This post will be deleted permanently.",
-  "@deletePostMessage": {"description": "Text of the delete confirmation dialog"},
+  "@deletePostMessage": {
+    "description": "Text of the delete confirmation dialog"
+  },
   "previousPost": "Previous post",
-  "@previousPost": {"description": "Tooltip of the button that shows the previous post"},
+  "@previousPost": {
+    "description": "Tooltip of the button that shows the previous post"
+  },
   "nextPost": "Next post",
-  "@nextPost": {"description": "Tooltip of the button that shows the next post"},
+  "@nextPost": {
+    "description": "Tooltip of the button that shows the next post"
+  },
   "postPosition": "{current} / {total}",
   "@postPosition": {
     "description": "Position of the shown post in the list, e.g. 2 / 3",
     "placeholders": {
-      "current": {"type": "int", "format": "decimalPattern"},
-      "total": {"type": "int", "format": "decimalPattern"}
+      "current": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
     }
   },
   "authorAndDate": "{author} · {date}",
   "@authorAndDate": {
     "description": "Author and creation date of a post",
     "placeholders": {
-      "author": {"type": "String"},
-      "date": {"type": "DateTime", "format": "yMd"}
+      "author": {
+        "type": "String"
+      },
+      "date": {
+        "type": "DateTime",
+        "format": "yMd"
+      }
     }
   },
   "like": "Like",
-  "@like": {"description": "Tooltip of the like button"},
+  "@like": {
+    "description": "Tooltip of the like button"
+  },
   "unlike": "Unlike",
-  "@unlike": {"description": "Tooltip of the like button when the post is already liked"},
+  "@unlike": {
+    "description": "Tooltip of the like button when the post is already liked"
+  },
   "count": "{count}",
   "@count": {
     "description": "A number like the likes or comments of a post, formatted for the language",
-    "placeholders": {"count": {"type": "int", "format": "decimalPattern"}}
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
   },
   "title": "Title",
-  "@title": {"description": "Label of the title field in the editor"},
+  "@title": {
+    "description": "Label of the title field in the editor"
+  },
   "content": "Content",
-  "@content": {"description": "Label of the content field in the editor"},
+  "@content": {
+    "description": "Label of the content field in the editor"
+  },
   "fieldRequired": "Must not be empty",
-  "@fieldRequired": {"description": "Validation error of an empty required field"},
+  "@fieldRequired": {
+    "description": "Validation error of an empty required field"
+  },
   "theme": "Theme",
-  "@theme": {"description": "Section title for light/dark mode in the settings"},
+  "@theme": {
+    "description": "Section title for light/dark mode in the settings"
+  },
   "themeLight": "Light",
-  "@themeLight": {"description": "Light theme option"},
+  "@themeLight": {
+    "description": "Light theme option"
+  },
   "themeDark": "Dark",
-  "@themeDark": {"description": "Dark theme option"},
+  "@themeDark": {
+    "description": "Dark theme option"
+  },
   "language": "Language",
-  "@language": {"description": "Section title for the language in the settings"},
+  "@language": {
+    "description": "Section title for the language in the settings"
+  },
   "system": "System",
-  "@system": {"description": "Option to follow the system setting (theme or language)"},
+  "@system": {
+    "description": "Option to follow the system setting (theme or language)"
+  },
   "languageGerman": "Deutsch",
-  "@languageGerman": {"description": "German, always written in German"},
+  "@languageGerman": {
+    "description": "German, always written in German"
+  },
   "languageEnglish": "English",
-  "@languageEnglish": {"description": "English, always written in English"}
+  "@languageEnglish": {
+    "description": "English, always written in English"
+  },
+  "loadFailed": "Posts could not be loaded.",
+  "@loadFailed": {
+    "description": "Shown when the blog list could not be loaded"
+  },
+  "postLoadFailed": "This post could not be loaded.",
+  "@postLoadFailed": {
+    "description": "Shown when the full post could not be loaded"
+  },
+  "retry": "Try again",
+  "@retry": {
+    "description": "Button to retry loading"
+  },
+  "noPosts": "No posts yet.",
+  "@noPosts": {
+    "description": "Shown when the blog list is empty"
+  },
+  "actionFailed": "That didn't work. Please try again.",
+  "@actionFailed": {
+    "description": "Shown when saving, deleting or liking failed"
+  },
+  "loginRequired": "Please log in to do that.",
+  "@loginRequired": {
+    "description": "Shown when the backend requires a login"
+  }
 }

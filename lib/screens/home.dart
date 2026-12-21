@@ -3,6 +3,7 @@ import 'package:blog_app/models/blog.dart';
 import 'package:blog_app/providers/blog_provider.dart';
 import 'package:blog_app/screens/blog_detail.dart';
 import 'package:blog_app/router/app_routes.dart';
+import 'package:blog_app/widgets/error_message.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -14,22 +15,39 @@ class Home extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.watch<BlogProvider>();
     final blogs = provider.blogs;
+    final l10n = AppLocalizations.of(context);
+
+    Future<void> refresh() async {
+      await provider.loadBlogs();
+      if (provider.error != null && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.loadFailed)));
+      }
+    }
+
+    final Widget body;
+    if (blogs.isNotEmpty) {
+      body = RefreshIndicator(
+        onRefresh: refresh,
+        child: ListView.builder(
+          // pull-to-refresh also works when the list is shorter than the screen
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.all(8.0),
+          itemCount: blogs.length,
+          itemBuilder: (context, index) => BlogWidget(blog: blogs[index]),
+        ),
+      );
+    } else if (provider.isLoading) {
+      body = const Center(child: CircularProgressIndicator());
+    } else {
+      body = RetryMessage(
+        message: provider.error == null ? l10n.noPosts : l10n.loadFailed,
+        onRetry: provider.loadBlogs,
+      );
+    }
 
     return Scaffold(
-      appBar: AppBar(title: Text(AppLocalizations.of(context).homeTitle)),
-      // spinner only on the first load; later reloads keep the old list visible
-      body: provider.isLoading && blogs.isEmpty
-          ? const Center(child: CircularProgressIndicator())
-          : RefreshIndicator(
-              onRefresh: provider.loadBlogs,
-              child: ListView.builder(
-                // pull-to-refresh also works when the list is shorter than the screen
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.all(8.0),
-                itemCount: blogs.length,
-                itemBuilder: (context, index) => BlogWidget(blog: blogs[index]),
-              ),
-            ),
+      appBar: AppBar(title: Text(l10n.homeTitle)),
+      body: body,
     );
   }
 }

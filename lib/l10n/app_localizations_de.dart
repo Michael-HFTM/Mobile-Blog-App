@@ -112,4 +112,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get languageEnglish => 'English';
+
+  @override
+  String get loadFailed => 'Die Beiträge konnten nicht geladen werden.';
+
+  @override
+  String get postLoadFailed => 'Dieser Beitrag konnte nicht geladen werden.';
+
+  @override
+  String get retry => 'Erneut versuchen';
+
+  @override
+  String get noPosts => 'Noch keine Beiträge.';
+
+  @override
+  String get actionFailed => 'Das hat nicht geklappt. Bitte versuche es nochmal.';
+
+  @override
+  String get loginRequired => 'Dafür musst du angemeldet sein.';
 }

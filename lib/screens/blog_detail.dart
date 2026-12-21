@@ -2,6 +2,8 @@ import 'package:blog_app/l10n/app_localizations.dart';
 import 'package:blog_app/models/blog.dart';
 import 'package:blog_app/providers/blog_provider.dart';
 import 'package:blog_app/router/app_routes.dart';
+import 'package:blog_app/widgets/blog_entry_builder.dart';
+import 'package:blog_app/widgets/error_message.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -31,9 +33,14 @@ class BlogDetail extends StatelessWidget {
     );
     if (confirmed != true || !context.mounted) return;
     final provider = context.read<BlogProvider>();
+    final messenger = ScaffoldMessenger.of(context);
     // leave the page first, it can't show a blog that no longer exists
     context.go(AppRoutes.home);
-    await provider.deleteBlog(blog);
+    try {
+      await provider.deleteBlog(blog);
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(errorMessage(l10n, e))));
+    }
   }
 
   @override
@@ -71,7 +78,10 @@ class BlogDetail extends StatelessWidget {
           const SizedBox(height: 8.0),
           BlogMeta(blog: blog),
           const SizedBox(height: 16.0),
-          Text(blog.contentPreview, style: textTheme.bodyLarge),
+          BlogEntryBuilder(
+            id: blog.id,
+            builder: (context, entry) => Text(entry.content, style: textTheme.bodyLarge),
+          ),
         ],
       ),
       bottomNavigationBar: SafeArea(
@@ -116,7 +126,13 @@ class BlogMeta extends StatelessWidget {
         Row(
           children: [
             IconButton(
-              onPressed: () => context.read<BlogProvider>().toggleLike(blog),
+              onPressed: () async {
+                try {
+                  await context.read<BlogProvider>().toggleLike(blog);
+                } catch (e) {
+                  if (context.mounted) showError(context, e);
+                }
+              },
               icon: Icon(blog.likedByMe ? Icons.favorite : Icons.favorite_border, size: 16),
               color: blog.likedByMe ? theme.colorScheme.primary : iconColor,
               tooltip: blog.likedByMe ? l10n.unlike : l10n.like,
