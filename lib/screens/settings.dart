@@ -50,6 +50,31 @@ class Settings extends StatelessWidget {
             selected: {settings.locale},
             onSelectionChanged: (selection) => settings.setLocale(selection.single),
           ),
+          const SizedBox(height: 8),
+          _SectionTitle(l10n.dataSource),
+          SegmentedButton<bool>(
+            expandedInsets: const EdgeInsets.symmetric(horizontal: 16),
+            segments: [
+              ButtonSegment(
+                value: false,
+                icon: const Icon(Icons.science_outlined),
+                label: Text(l10n.sampleData),
+              ),
+              ButtonSegment(
+                value: true,
+                icon: const Icon(Icons.cloud_outlined),
+                label: Text(l10n.backend),
+              ),
+            ],
+            selected: {settings.useBackend},
+            onSelectionChanged: (selection) => settings.setUseBackend(selection.single),
+          ),
+          if (!settings.useBackend)
+            ListTile(
+              dense: true,
+              leading: const Icon(Icons.info_outline),
+              title: Text(l10n.sampleDataHint),
+            ),
         ],
       ),
     );

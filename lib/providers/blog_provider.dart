@@ -8,7 +8,7 @@ class BlogProvider extends ChangeNotifier {
     loadBlogs();
   }
 
-  final BlogRepository _repository;
+  BlogRepository _repository;
 
   bool _isLoading = false;
   Object? _error;
@@ -25,24 +25,42 @@ class BlogProvider extends ChangeNotifier {
   /// The full post once [loadEntry] has loaded it.
   BlogEntry? entry(int id) => _entries[id];
 
+  bool isUsing(BlogRepository repository) => identical(repository, _repository);
+
+  /// Switches to another data source, e.g. sample data or backend, and loads its blogs.
+  Future<void> useRepository(BlogRepository repository) async {
+    if (isUsing(repository)) return;
+    _repository = repository;
+    _blogs = [];
+    _entries.clear();
+    _error = null;
+    await loadBlogs();
+  }
+
   Future<void> loadBlogs() async {
     _isLoading = true;
     notifyListeners();
 
+    final repository = _repository;
     try {
-      _blogs = await _repository.getBlogs();
+      final blogs = await repository.getBlogs();
+      if (!isUsing(repository)) return; // switched meanwhile, result is outdated
+      _blogs = blogs;
       _error = null;
     } catch (e) {
+      if (!isUsing(repository)) return;
       _error = e; // keep the old list, the UI shows the error
-    } finally {
-      _isLoading = false;
-      notifyListeners();
     }
+    _isLoading = false;
+    notifyListeners();
   }
 
   /// Loads the full post. Errors are passed on to the caller.
   Future<void> loadEntry(int id) async {
-    _entries[id] = await _repository.getBlog(id);
+    final repository = _repository;
+    final entry = await repository.getBlog(id);
+    if (!isUsing(repository)) return;
+    _entries[id] = entry;
     notifyListeners();
   }
 

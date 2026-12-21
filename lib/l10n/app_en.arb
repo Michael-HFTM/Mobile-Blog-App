@@ -164,5 +164,21 @@
   "loginRequired": "Please log in to do that.",
   "@loginRequired": {
     "description": "Shown when the backend requires a login"
+  },
+  "dataSource": "Data source",
+  "@dataSource": {
+    "description": "Section title for choosing sample data or the backend"
+  },
+  "sampleData": "Sample data",
+  "@sampleData": {
+    "description": "Data source option: sample blogs kept in the app"
+  },
+  "backend": "Backend",
+  "@backend": {
+    "description": "Data source option: the blog backend"
+  },
+  "sampleDataHint": "Sample data is reset when the app restarts.",
+  "@sampleDataHint": {
+    "description": "Hint below the data source option"
   }
 }

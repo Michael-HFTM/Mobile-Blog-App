@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:blog_app/data/blog_repository.dart';
 import 'package:blog_app/models/blog.dart';
+import 'package:blog_app/models/blog_entry.dart';
 import 'package:blog_app/providers/blog_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -159,5 +160,56 @@ void main() {
 
     await expectLater(provider.addBlog(title: "Neu", content: "Hallo"), throwsException);
     verifyNever(() => repository.getBlogs());
+  });
+
+  test('useRepository switches the data source and loads its blogs', () async {
+    when(() => repository.getBlog(1)).thenAnswer((_) async => testEntry(id: 1));
+    final provider = await loadedProvider();
+    await provider.loadEntry(1);
+    final other = MockBlogRepository();
+    when(() => other.getBlogs()).thenAnswer((_) async => [testBlog(id: 7)]);
+
+    expect(provider.isUsing(repository), true);
+    await provider.useRepository(other);
+
+    expect(provider.isUsing(other), true);
+    expect(provider.blogs.single.id, 7);
+    expect(provider.entry(1), isNull); // belonged to the old data source
+
+    clearInteractions(other);
+    await provider.useRepository(other); // same one again: nothing to do
+    verifyNever(() => other.getBlogs());
+  });
+
+  test('results of the old data source are ignored after switching', () async {
+    final provider = await loadedProvider();
+    final slowBlogs = Completer<List<Blog>>();
+    final slowEntry = Completer<BlogEntry>();
+    final slowError = Completer<List<Blog>>();
+    when(() => repository.getBlogs()).thenAnswer((_) => slowBlogs.future);
+    when(() => repository.getBlog(1)).thenAnswer((_) => slowEntry.future);
+    final other = MockBlogRepository();
+    when(() => other.getBlogs()).thenAnswer((_) async => [testBlog(id: 7)]);
+
+    final oldLoad = provider.loadBlogs();
+    final oldEntry = provider.loadEntry(1);
+    await provider.useRepository(other);
+    slowBlogs.complete([testBlog(id: 1)]);
+    slowEntry.complete(testEntry(id: 1));
+    await oldLoad;
+    await oldEntry;
+
+    expect(provider.blogs.single.id, 7);
+    expect(provider.entry(1), isNull);
+
+    // a failing load of the old data source is ignored as well
+    when(() => other.getBlogs()).thenAnswer((_) => slowError.future);
+    final failing = provider.loadBlogs();
+    await provider.useRepository(repository);
+    when(() => repository.getBlogs()).thenAnswer((_) async => [testBlog(id: 1)]);
+    await provider.loadBlogs();
+    slowError.completeError(Exception("offline"));
+    await failing;
+    expect(provider.error, isNull);
   });
 }
