@@ -33,6 +33,15 @@ Run tests (with coverage report in `coverage/lcov.info`):
 flutter test --coverage
 ```
 
+Run the integration test (create → list → delete) on an Android emulator or device:
+
+```bash
+flutter test integration_test
+```
+
+On Windows, building with plugins needs symlink support: enable Developer Mode
+(`start ms-settings:developers`).
+
 Texts live in `lib/l10n/app_en.arb` (template) and `lib/l10n/app_de.arb`. After changing them,
 `flutter gen-l10n` regenerates `AppLocalizations` (also done by `flutter run`).
 
@@ -67,6 +76,7 @@ lib/
 └── theme/
     └── app_theme.dart      # Light and dark theme (font: Inter)
 test/                       # Unit and widget tests, same folders as lib/
+integration_test/           # End-to-end flow on a device or emulator
 docs/CLASSES.md             # Overview of the widgets and classes used
 ```
 
