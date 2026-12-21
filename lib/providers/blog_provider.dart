@@ -3,11 +3,11 @@ import 'package:blog_app/models/blog.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BlogProvider extends ChangeNotifier {
-  BlogProvider() {
+  BlogProvider(this._repository) {
     loadBlogs();
   }
 
-  final _repository = BlogRepository.instance;
+  final BlogRepository _repository;
 
   bool _isLoading = false;
   List<Blog> _blogs = [];
@@ -35,7 +35,7 @@ class BlogProvider extends ChangeNotifier {
   }
 
   Future<void> toggleLike(Blog blog) async {
-    await _repository.toggleLike(blog.id);
+    await _repository.toggleLike(blog);
     await loadBlogs();
   }
 }

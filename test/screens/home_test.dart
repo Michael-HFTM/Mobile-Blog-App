@@ -1,9 +1,9 @@
 import 'package:blog_app/data/blog_repository.dart';
+import 'package:blog_app/data/in_memory_blog_data_source.dart';
 import 'package:blog_app/main.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-// Own file: likes and new blogs change the shared repository.
 void main() {
   testWidgets('like and unlike a blog in the list', (tester) async {
     await tester.pumpWidget(const MainApp());
@@ -25,10 +25,11 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(const MainApp());
+    final repository = BlogRepository(InMemoryBlogDataSource());
+    await tester.pumpWidget(MainApp(repository: repository));
     await tester.pumpAndSettle();
 
-    await BlogRepository.instance.addBlog(title: "Von aussen", content: "Inhalt");
+    await repository.addBlog(title: "Von aussen", content: "Inhalt");
     expect(find.text("Von aussen"), findsNothing);
 
     await tester.fling(find.byType(ListView), const Offset(0, 400), 1000);

@@ -1,3 +1,5 @@
+import 'package:blog_app/data/blog_repository.dart';
+import 'package:blog_app/data/in_memory_blog_data_source.dart';
 import 'package:blog_app/providers/blog_provider.dart';
 import 'package:blog_app/router/app_router.dart';
 import 'package:blog_app/theme/app_theme.dart';
@@ -10,7 +12,10 @@ void main() {
 }
 
 class MainApp extends StatefulWidget {
-  const MainApp({super.key});
+  const MainApp({super.key, this.repository});
+
+  /// Defaults to in-memory sample data. Tests can pass their own repository.
+  final BlogRepository? repository;
 
   @override
   State<MainApp> createState() => _MainAppState();
@@ -19,6 +24,7 @@ class MainApp extends StatefulWidget {
 class _MainAppState extends State<MainApp> {
   // one router per app instance, so each widget test starts on the list
   final _router = createRouter();
+  late final _repository = widget.repository ?? BlogRepository(InMemoryBlogDataSource());
   // TODO: persist the chosen theme mode
   final _themeMode = ValueNotifier(ThemeMode.system);
 
@@ -32,7 +38,7 @@ class _MainAppState extends State<MainApp> {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => BlogProvider(),
+      create: (_) => BlogProvider(_repository),
       child: ThemeModeScope(
         notifier: _themeMode,
         child: ValueListenableBuilder(
