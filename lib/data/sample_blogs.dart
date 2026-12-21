@@ -9,6 +9,7 @@ final sampleBlogs = <Map<String, dynamic>>[
     "createdAt": "2026-09-20T09:15:00",
     "likes": 4,
     "comments": 1,
+    "likedByMe": false,
   },
   {
     "id": 2,
@@ -18,6 +19,7 @@ final sampleBlogs = <Map<String, dynamic>>[
     "createdAt": "2026-09-22T14:30:00",
     "likes": 2,
     "comments": 0,
+    "likedByMe": false,
   },
   {
     "id": 3,
@@ -27,5 +29,6 @@ final sampleBlogs = <Map<String, dynamic>>[
     "createdAt": "2026-09-25T18:32:59",
     "likes": 0,
     "comments": 3,
+    "likedByMe": false,
   },
 ].map(Blog.fromJson).toList();

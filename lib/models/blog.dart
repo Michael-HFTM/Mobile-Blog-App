@@ -7,6 +7,7 @@ class Blog {
   final DateTime createdAt;
   final int likes;
   final int comments; // number of comments, not the comments themselves
+  final bool likedByMe;
 
   Blog({
     required this.id,
@@ -16,6 +17,7 @@ class Blog {
     required this.createdAt,
     required this.likes,
     required this.comments,
+    required this.likedByMe,
   });
 
   factory Blog.fromJson(Map<String, dynamic> json) => Blog(
@@ -27,5 +29,17 @@ class Blog {
     createdAt: DateTime.parse(json['createdAt'] as String),
     likes: json['likes'] as int,
     comments: json['comments'] as int,
+    likedByMe: json['likedByMe'] as bool,
+  );
+
+  Blog copyWith({int? likes, bool? likedByMe}) => Blog(
+    id: id,
+    title: title,
+    contentPreview: contentPreview,
+    author: author,
+    createdAt: createdAt,
+    likes: likes ?? this.likes,
+    comments: comments,
+    likedByMe: likedByMe ?? this.likedByMe,
   );
 }

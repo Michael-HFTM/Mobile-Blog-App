@@ -115,8 +115,13 @@ class BlogMeta extends StatelessWidget {
         const SizedBox(height: 4.0),
         Row(
           children: [
-            Icon(Icons.favorite_border, size: 16, color: iconColor),
-            const SizedBox(width: 4.0),
+            IconButton(
+              onPressed: () => context.read<BlogProvider>().toggleLike(blog),
+              icon: Icon(blog.likedByMe ? Icons.favorite : Icons.favorite_border, size: 16),
+              color: blog.likedByMe ? theme.colorScheme.primary : iconColor,
+              tooltip: blog.likedByMe ? "Gefällt mir nicht mehr" : "Gefällt mir",
+              visualDensity: VisualDensity.compact,
+            ),
             Text("${blog.likes}", style: style),
             const SizedBox(width: 16.0),
             Icon(Icons.comment_outlined, size: 16, color: iconColor),

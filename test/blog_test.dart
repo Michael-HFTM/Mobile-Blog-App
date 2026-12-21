@@ -24,5 +24,6 @@ void main() {
     expect(blog.createdAt, DateTime(2026, 9, 25, 18, 32, 59));
     expect(blog.likes, 3);
     expect(blog.comments, 2);
+    expect(blog.likedByMe, false);
   });
 }
