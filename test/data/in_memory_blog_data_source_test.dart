@@ -16,6 +16,13 @@ void main() {
     expect(await dataSource.fetchBlogs(), hasLength(1));
   });
 
+  test('fetchBlog returns the entry with the preview as content', () async {
+    final entry = await InMemoryBlogDataSource([testBlog(id: 4, title: "Vier")]).fetchBlog(4);
+    expect(entry.id, 4);
+    expect(entry.title, "Vier");
+    expect(entry.content, "Inhalt");
+  });
+
   test('createBlog appends a blog with the next id', () async {
     final dataSource = InMemoryBlogDataSource([testBlog(id: 7)]);
     await dataSource.createBlog(title: "Neu", content: "Hallo");
@@ -69,5 +76,6 @@ void main() {
     expect(() => dataSource.updateBlog(99, title: "x", content: "y"), throwsArgumentError);
     expect(() => dataSource.setLiked(99, liked: true), throwsArgumentError);
     expect(() => dataSource.deleteBlog(99), throwsArgumentError);
+    expect(() => dataSource.fetchBlog(99), throwsArgumentError);
   });
 }

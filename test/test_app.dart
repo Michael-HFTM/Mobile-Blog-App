@@ -1,4 +1,5 @@
 import 'package:blog_app/data/blog_repository.dart';
+import 'package:blog_app/data/in_memory_blog_data_source.dart';
 import 'package:blog_app/main.dart';
 import 'package:blog_app/settings/app_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,6 +14,7 @@ Future<AppSettings> testSettings() {
 }
 
 /// Starts the app in [locale] with fresh settings and waits until the blogs are shown.
+/// Uses the sample blogs in memory unless a [repository] is given, so tests need no network.
 Future<AppSettings> pumpApp(
   WidgetTester tester, {
   Locale locale = const Locale("de"),
@@ -20,7 +22,9 @@ Future<AppSettings> pumpApp(
 }) async {
   final settings = await testSettings();
   await settings.setLocale(locale);
-  await tester.pumpWidget(MainApp(settings: settings, repository: repository));
+  await tester.pumpWidget(
+    MainApp(settings: settings, repository: repository ?? BlogRepository(InMemoryBlogDataSource())),
+  );
   await tester.pumpAndSettle();
   return settings;
 }

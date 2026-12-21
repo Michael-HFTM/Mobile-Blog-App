@@ -23,6 +23,13 @@ void main() {
     expect(await repository.getBlogs(), blogs);
   });
 
+  test('getBlog returns the full entry of the data source', () async {
+    final entry = testEntry(id: 5);
+    when(() => dataSource.fetchBlog(5)).thenAnswer((_) async => entry);
+
+    expect(await repository.getBlog(5), entry);
+  });
+
   test('addBlog creates the blog in the data source', () async {
     when(
       () => dataSource.createBlog(
