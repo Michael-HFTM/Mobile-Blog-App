@@ -1,6 +1,5 @@
 import 'package:blog_app/models/blog.dart';
 
-// shortcut: static sample entries in the shape of the "data" array from GET /entries; replace with a repository once the backend is wired up.
 final sampleBlogs = <Map<String, dynamic>>[
   {
     "id": 1,
