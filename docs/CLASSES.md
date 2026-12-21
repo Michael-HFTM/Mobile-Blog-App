@@ -18,6 +18,7 @@ der Entwicklung ergänzt.
 | `Expanded`                | Lässt ein Kind einer `Row`/`Column` den restlichen Platz füllen.                                  |
 | `FilledButton`            | Gefüllter Button für die Hauptaktion, hier „Speichern“ unten im Editor.                           |
 | `FloatingActionButton`    | Runder Button unten rechts für die wichtigste Aktion einer Seite, hier „Bearbeiten“.              |
+| `FutureBuilder`           | Baut je nach Zustand eines `Future` (läuft, fertig, Fehler) etwas anderes, hier Ladekreis oder Fehlermeldung. |
 | `Form`                    | Fasst Eingabefelder zusammen, damit sie gemeinsam validiert werden können.                        |
 | `Icon`                    | Zeigt ein Material-Icon an.                                                                       |
 | `IconButton`              | Antippbarer Button, der nur ein Icon zeigt.                                                       |
@@ -36,14 +37,18 @@ der Entwicklung ergänzt.
 | `Padding`                 | Fügt Innenabstand um ein Kind ein.                                                                |
 | `Row`                     | Ordnet Kinder horizontal nebeneinander an.                                                        |
 | `SafeArea`                | Hält Inhalt von Systembereichen fern (Notch, Gestenleiste).                                       |
+| `ScaffoldMessenger`       | Zeigt `SnackBar`s an, auch über Seitenwechsel hinweg (z. B. nach dem Löschen auf der Liste). |
 | `SegmentedButton`         | Leiste mit nebeneinanderliegenden Optionen (`ButtonSegment`), hier für Design und Sprache.        |
 | `Scaffold`                | Grundgerüst einer Seite mit Plätzen für AppBar, Inhalt und untere Leiste.                         |
+| `SnackBar`                | Kurze Meldung am unteren Rand, hier für fehlgeschlagene Aktionen.                                 |
 | `SizedBox`                | Box mit fester Größe, meist als Abstandhalter genutzt.                                            |
 | `StatefulNavigationShell` | *(go_router)* Zeigt den aktiven Tab einer `StatefulShellRoute` an und wechselt Tabs.              |
 | `Text`                    | Zeigt einen Text an.                                                                              |
 | `TextButton`              | Flacher Button mit Text, typisch in Dialogen.                                                     |
 | `TextFormField`           | Texteingabefeld mit Validierung.                                                                  |
 | `Title`                   | Setzt den App-Titel für das Betriebssystem. `MaterialApp` erzeugt ihn aus `onGenerateTitle`.      |
+| `BlogEntryBuilder`        | *(eigenes Widget)* Lädt den vollen Beitrag über `BlogProvider.loadEntry` und zeigt bis dahin einen Ladekreis bzw. bei Fehlern `RetryMessage`. |
+| `RetryMessage`            | *(eigenes Widget)* Zentrierte Meldung mit „Erneut versuchen“-Button.                              |
 | `Theme`                   | Stellt das `ThemeData` im Baum bereit. Abruf mit `Theme.of(context)`.                             |
 | `VerticalDivider`         | Senkrechte Trennlinie.                                                                            |
 
@@ -79,8 +84,12 @@ verwendet.
 | Klasse           | Funktion                                                                                                   |
 |------------------|------------------------------------------------------------------------------------------------------------|
 | `Blog`           | *(eigene Klasse)* Ein Blog-Eintrag, wie ihn das Backend unter `GET /entries` liefert.                      |
-| `BlogProvider`   | *(eigene Klasse)* Bekommt das `BlogRepository` per Konstruktor. `ChangeNotifier` mit dem appweiten Zustand der Blog-Liste (`blogs`, `isLoading`). Lädt beim Start, nach Hinzufügen, Bearbeiten, Löschen, Liken und Herunterziehen neu. |
-| `BlogDataSource` | *(eigenes Interface)* Datenquelle für Blogs (`fetchBlogs`, `createBlog`, `updateBlog`, `deleteBlog`, `setLiked`). Wird vom Repository verwendet und lässt sich austauschen (Speicher, später Backend). |
+| `BlogProvider`   | *(eigene Klasse)* Bekommt das `BlogRepository` per Konstruktor. `ChangeNotifier` mit dem appweiten Zustand der Blog-Liste (`blogs`, `isLoading`, `error`) und den geladenen vollen Beiträgen (`entry(id)`, `loadEntry`). Lädt beim Start, nach Hinzufügen, Bearbeiten, Löschen, Liken und Herunterziehen neu. |
+| `BlogDataSource` | *(eigenes Interface)* Datenquelle für Blogs (`fetchBlogs`, `fetchBlog`, `createBlog`, `updateBlog`, `deleteBlog`, `setLiked`). Wird vom Repository verwendet und lässt sich austauschen (Backend, Speicher). |
+| `BlogApiDataSource` | *(eigene Klasse)* `BlogDataSource` für das Blog-Backend (`/entries`) mit `http.Client`. Hängt ein Bearer-Token an, sobald eines da ist, und wirft bei Fehlerstatus eine `BlogApiException`. |
+| `BlogApiException` | *(eigene Klasse)* Fehlerstatus vom Backend. `isUnauthorized` ist bei 401 wahr (nicht angemeldet). |
+| `BlogEntry`      | *(eigene Klasse)* Vollständiger Beitrag, wie ihn `GET /entries/{id}` liefert (die Liste hat nur eine Vorschau). |
+| `http.Client`    | *(http)* Schickt HTTP-Anfragen. Wird übergeben, damit Tests einen `MockClient` verwenden können. |
 | `BlogRepository` | *(eigene Klasse)* Einziger Zugriffspunkt auf Blog-Daten für den State. Bekommt eine `BlogDataSource` per Konstruktor. `getBlogs()`, `addBlog()`, `updateBlog()`, `deleteBlog()`, `toggleLike()` (entscheidet anhand von `likedByMe`, ob geliked oder entliked wird). |
 | `InMemoryBlogDataSource` | *(eigene Klasse)* `BlogDataSource`, die die Blogs im Speicher hält. Startet mit den Beispieldaten aus `sample_blogs.dart`. |
 
@@ -126,3 +135,4 @@ verwendet.
 | `testWidgets`     | *(flutter_test)* Test, der Widgets in einer Test-Umgebung aufbaut und bedient (`tester.tap`, `pumpAndSettle`). |
 | `InMemorySharedPreferencesAsync` | *(shared_preferences_platform_interface)* Speicher im Arbeitsspeicher statt auf dem Gerät, damit jeder Test mit leeren Einstellungen startet. |
 | `IntegrationTestWidgetsFlutterBinding` | *(integration_test)* Lässt `testWidgets` auf einem echten Gerät oder Emulator laufen statt in der Test-Umgebung. |
+| `MockClient` | *(http/testing)* `http.Client`, dessen Antworten der Test festlegt. Prüft Methode, URL, Header und Body ohne echtes Netzwerk. |
