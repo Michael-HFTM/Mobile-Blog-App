@@ -14,7 +14,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.enterText(find.widgetWithText(TextFormField, "Flutter Grundlagen"), "Neuer Titel");
-    await tester.tap(find.byTooltip("Speichern"));
+    await tester.tap(find.text("Speichern"));
     await tester.pumpAndSettle();
     expect(find.text("Beitrag bearbeiten"), findsNothing);
     expect(find.text("Neuer Titel"), findsWidgets); // app bar and body of the detail page
@@ -34,7 +34,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.enterText(find.widgetWithText(TextFormField, "ListView vs. Column"), "");
-    await tester.tap(find.byTooltip("Speichern"));
+    await tester.tap(find.text("Speichern"));
     await tester.pump();
     expect(find.text("Darf nicht leer sein"), findsOneWidget);
     expect(find.text("Beitrag bearbeiten"), findsOneWidget); // still on the edit page

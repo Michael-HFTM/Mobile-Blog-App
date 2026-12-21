@@ -36,7 +36,7 @@ void main() {
 
     await tester.tap(find.text("Neuer Beitrag"));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip("Speichern"));
+    await tester.tap(find.text("Speichern"));
     await tester.pump();
     expect(find.text("Darf nicht leer sein"), findsNWidgets(2));
 

@@ -15,6 +15,8 @@ der Entwicklung ergänzt.
 | `Column`                  | Ordnet Kinder vertikal untereinander an.                                                          |
 | `Divider`                 | Waagrechte Trennlinie, z. B. zwischen Abschnitten.                                                |
 | `Expanded`                | Lässt ein Kind einer `Row`/`Column` den restlichen Platz füllen.                                  |
+| `FilledButton`            | Gefüllter Button für die Hauptaktion, hier „Speichern“ unten im Editor.                           |
+| `FloatingActionButton`    | Runder Button unten rechts für die wichtigste Aktion einer Seite, hier „Bearbeiten“.              |
 | `Form`                    | Fasst Eingabefelder zusammen, damit sie gemeinsam validiert werden können.                        |
 | `Icon`                    | Zeigt ein Material-Icon an.                                                                       |
 | `IconButton`              | Antippbarer Button, der nur ein Icon zeigt.                                                       |
