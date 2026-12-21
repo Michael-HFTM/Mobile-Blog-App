@@ -29,6 +29,11 @@ class BlogProvider extends ChangeNotifier {
     await loadBlogs();
   }
 
+  Future<void> updateBlog(Blog blog, {required String title, required String content}) async {
+    await _repository.updateBlog(id: blog.id, title: title, content: content);
+    await loadBlogs();
+  }
+
   Future<void> toggleLike(Blog blog) async {
     await _repository.toggleLike(blog.id);
     await loadBlogs();

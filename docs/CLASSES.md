@@ -77,8 +77,8 @@ verwendet.
 | Klasse           | Funktion                                                                                                   |
 |------------------|------------------------------------------------------------------------------------------------------------|
 | `Blog`           | *(eigene Klasse)* Ein Blog-Eintrag, wie ihn das Backend unter `GET /entries` liefert.                      |
-| `BlogProvider`   | *(eigene Klasse)* `ChangeNotifier` mit dem appweiten Zustand der Blog-Liste (`blogs`, `isLoading`). Lädt beim Start, nach Hinzufügen, Liken und Herunterziehen neu. |
-| `BlogRepository` | *(eigene Klasse)* Hält die Blogs im Speicher. `getBlogs()` liefert die Liste, `addBlog()` fügt einen hinzu, `toggleLike()` setzt/entfernt ein Like. |
+| `BlogProvider`   | *(eigene Klasse)* `ChangeNotifier` mit dem appweiten Zustand der Blog-Liste (`blogs`, `isLoading`). Lädt beim Start, nach Hinzufügen, Bearbeiten, Liken und Herunterziehen neu. |
+| `BlogRepository` | *(eigene Klasse)* Hält die Blogs im Speicher. `getBlogs()` liefert die Liste, `addBlog()` fügt einen hinzu, `updateBlog()` ändert Titel und Inhalt, `toggleLike()` setzt/entfernt ein Like. |
 
 ### Darstellung und Allgemeines
 

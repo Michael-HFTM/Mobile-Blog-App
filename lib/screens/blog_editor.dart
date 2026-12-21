@@ -28,8 +28,9 @@ class _BlogEditorState extends State<BlogEditor> {
     if (!form.validate()) return;
     form.save();
 
-    if (widget.blog != null) {
-      // TODO: save the changes via the repository
+    final blog = widget.blog;
+    if (blog != null) {
+      context.read<BlogProvider>().updateBlog(blog, title: _title, content: _content);
       context.pop();
       return;
     }
