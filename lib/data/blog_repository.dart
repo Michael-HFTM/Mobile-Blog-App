@@ -26,6 +26,11 @@ class BlogRepository {
     );
   }
 
+  Future<void> updateBlog({required int id, required String title, required String content}) async {
+    final i = _blogs.indexWhere((b) => b.id == id);
+    _blogs[i] = _blogs[i].copyWith(title: title, contentPreview: content);
+  }
+
   Future<void> toggleLike(int id) async {
     final i = _blogs.indexWhere((b) => b.id == id);
     final blog = _blogs[i];

@@ -32,10 +32,10 @@ class Blog {
     likedByMe: json['likedByMe'] as bool,
   );
 
-  Blog copyWith({int? likes, bool? likedByMe}) => Blog(
+  Blog copyWith({String? title, String? contentPreview, int? likes, bool? likedByMe}) => Blog(
     id: id,
-    title: title,
-    contentPreview: contentPreview,
+    title: title ?? this.title,
+    contentPreview: contentPreview ?? this.contentPreview,
     author: author,
     createdAt: createdAt,
     likes: likes ?? this.likes,
