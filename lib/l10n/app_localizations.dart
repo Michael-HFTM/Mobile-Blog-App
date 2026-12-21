@@ -302,6 +302,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please log in to do that.'**
   String get loginRequired;
+
+  /// Section title for choosing sample data or the backend
+  ///
+  /// In en, this message translates to:
+  /// **'Data source'**
+  String get dataSource;
+
+  /// Data source option: sample blogs kept in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Sample data'**
+  String get sampleData;
+
+  /// Data source option: the blog backend
+  ///
+  /// In en, this message translates to:
+  /// **'Backend'**
+  String get backend;
+
+  /// Hint below the data source option
+  ///
+  /// In en, this message translates to:
+  /// **'Sample data is reset when the app restarts.'**
+  String get sampleDataHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

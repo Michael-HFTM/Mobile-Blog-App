@@ -130,4 +130,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginRequired => 'Please log in to do that.';
+
+  @override
+  String get dataSource => 'Data source';
+
+  @override
+  String get sampleData => 'Sample data';
+
+  @override
+  String get backend => 'Backend';
+
+  @override
+  String get sampleDataHint => 'Sample data is reset when the app restarts.';
 }

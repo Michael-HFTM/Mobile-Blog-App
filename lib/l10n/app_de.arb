@@ -34,5 +34,9 @@
   "retry": "Erneut versuchen",
   "noPosts": "Noch keine Beiträge.",
   "actionFailed": "Das hat nicht geklappt. Bitte versuche es nochmal.",
-  "loginRequired": "Dafür musst du angemeldet sein."
+  "loginRequired": "Dafür musst du angemeldet sein.",
+  "dataSource": "Datenquelle",
+  "sampleData": "Beispieldaten",
+  "backend": "Backend",
+  "sampleDataHint": "Beispieldaten werden beim Neustart der App zurückgesetzt."
 }

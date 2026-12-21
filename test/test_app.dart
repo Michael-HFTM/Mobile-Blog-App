@@ -14,16 +14,22 @@ Future<AppSettings> testSettings() {
 }
 
 /// Starts the app in [locale] with fresh settings and waits until the blogs are shown.
-/// Uses the sample blogs in memory unless a [repository] is given, so tests need no network.
+/// The app starts with [repository] (default: the sample blogs) and switches to
+/// [backendRepository] (default: no blogs) in the settings. Tests never use the network.
 Future<AppSettings> pumpApp(
   WidgetTester tester, {
   Locale locale = const Locale("de"),
   BlogRepository? repository,
+  BlogRepository? backendRepository,
 }) async {
   final settings = await testSettings();
   await settings.setLocale(locale);
   await tester.pumpWidget(
-    MainApp(settings: settings, repository: repository ?? BlogRepository(InMemoryBlogDataSource())),
+    MainApp(
+      settings: settings,
+      sampleRepository: repository ?? BlogRepository(InMemoryBlogDataSource()),
+      backendRepository: backendRepository ?? BlogRepository(InMemoryBlogDataSource([])),
+    ),
   );
   await tester.pumpAndSettle();
   return settings;

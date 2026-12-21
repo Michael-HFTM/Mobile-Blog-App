@@ -130,4 +130,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get loginRequired => 'Dafür musst du angemeldet sein.';
+
+  @override
+  String get dataSource => 'Datenquelle';
+
+  @override
+  String get sampleData => 'Beispieldaten';
+
+  @override
+  String get backend => 'Backend';
+
+  @override
+  String get sampleDataHint => 'Beispieldaten werden beim Neustart der App zurückgesetzt.';
 }
