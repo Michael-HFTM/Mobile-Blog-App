@@ -26,4 +26,31 @@ void main() {
     expect(blog.comments, 2);
     expect(blog.likedByMe, false);
   });
+
+  test('copyWith changes only the given fields', () {
+    final blog = Blog(
+      id: 1,
+      title: "Titel",
+      contentPreview: "Inhalt",
+      author: "michael-hftm",
+      createdAt: DateTime(2026, 9, 20),
+      likes: 4,
+      comments: 1,
+      likedByMe: false,
+    );
+
+    final copy = blog.copyWith(title: "Neu", likes: 5, likedByMe: true);
+    expect(copy.title, "Neu");
+    expect(copy.likes, 5);
+    expect(copy.likedByMe, true);
+    expect(copy.id, blog.id);
+    expect(copy.contentPreview, blog.contentPreview);
+    expect(copy.author, blog.author);
+    expect(copy.createdAt, blog.createdAt);
+    expect(copy.comments, blog.comments);
+
+    final unchanged = blog.copyWith();
+    expect(unchanged.title, blog.title);
+    expect(unchanged.likes, blog.likes);
+  });
 }
