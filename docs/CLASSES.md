@@ -32,10 +32,9 @@ der Entwicklung ergänzt.
 | `NavigationRail`          | Seitliche Tab-Navigation (breite Bildschirme).                                                    |
 | `Navigator`               | Verwaltet den Seiten-Stack. Hier wird damit ein Dialog geschlossen (`Navigator.of(context).pop`). |
 | `Padding`                 | Fügt Innenabstand um ein Kind ein.                                                                |
-| `RadioGroup`              | Verwaltet den ausgewählten Wert für alle Radio-Buttons darunter.                                  |
-| `RadioListTile`           | Listenzeile mit Radio-Button.                                                                     |
 | `Row`                     | Ordnet Kinder horizontal nebeneinander an.                                                        |
 | `SafeArea`                | Hält Inhalt von Systembereichen fern (Notch, Gestenleiste).                                       |
+| `SegmentedButton`         | Leiste mit nebeneinanderliegenden Optionen (`ButtonSegment`), hier für Design und Sprache.        |
 | `Scaffold`                | Grundgerüst einer Seite mit Plätzen für AppBar, Inhalt und untere Leiste.                         |
 | `SizedBox`                | Box mit fester Größe, meist als Abstandhalter genutzt.                                            |
 | `StatefulNavigationShell` | *(go_router)* Zeigt den aktiven Tab einer `StatefulShellRoute` an und wechselt Tabs.              |
@@ -79,8 +78,10 @@ verwendet.
 | Klasse           | Funktion                                                                                                   |
 |------------------|------------------------------------------------------------------------------------------------------------|
 | `Blog`           | *(eigene Klasse)* Ein Blog-Eintrag, wie ihn das Backend unter `GET /entries` liefert.                      |
-| `BlogProvider`   | *(eigene Klasse)* `ChangeNotifier` mit dem appweiten Zustand der Blog-Liste (`blogs`, `isLoading`). Lädt beim Start, nach Hinzufügen, Bearbeiten, Liken und Herunterziehen neu. |
-| `BlogRepository` | *(eigene Klasse)* Hält die Blogs im Speicher. `getBlogs()` liefert die Liste, `addBlog()` fügt einen hinzu, `updateBlog()` ändert Titel und Inhalt, `toggleLike()` setzt/entfernt ein Like. |
+| `BlogProvider`   | *(eigene Klasse)* Bekommt das `BlogRepository` per Konstruktor. `ChangeNotifier` mit dem appweiten Zustand der Blog-Liste (`blogs`, `isLoading`). Lädt beim Start, nach Hinzufügen, Bearbeiten, Liken und Herunterziehen neu. |
+| `BlogDataSource` | *(eigenes Interface)* Datenquelle für Blogs (`fetchBlogs`, `createBlog`, `updateBlog`, `setLiked`). Wird vom Repository verwendet und lässt sich austauschen (Speicher, später Backend). |
+| `BlogRepository` | *(eigene Klasse)* Einziger Zugriffspunkt auf Blog-Daten für den State. Bekommt eine `BlogDataSource` per Konstruktor. `getBlogs()`, `addBlog()`, `updateBlog()`, `toggleLike()` (entscheidet anhand von `likedByMe`, ob geliked oder entliked wird). |
+| `InMemoryBlogDataSource` | *(eigene Klasse)* `BlogDataSource`, die die Blogs im Speicher hält. Startet mit den Beispieldaten aus `sample_blogs.dart`. |
 
 ### Darstellung und Allgemeines
 
@@ -105,3 +106,11 @@ verwendet.
 | `TextTheme`     | Definierte Textstile (`headlineSmall`, `titleMedium`, `bodyLarge` …), die die Texte der App verwenden.    |
 | `ThemeMode`     | Wählt zwischen hellem, dunklem oder System-Theme (`MaterialApp.themeMode`).                               |
 | `ThemeData`     | Gesamtes Theme der App (Farben, Schriften, Komponenten-Themes). Wird an `MaterialApp` übergeben.          |
+
+### Tests
+
+| Klasse / Funktion | Funktion                                                                                                  |
+|-------------------|-----------------------------------------------------------------------------------------------------------|
+| `Mock`            | *(mocktail)* Basisklasse für Mocks. `class MockX extends Mock implements X {}` ersetzt eine echte Abhängigkeit. |
+| `when` / `verify` | *(mocktail)* `when(() => …).thenAnswer(…)` legt das Verhalten eines Mocks fest, `verify(() => …)` prüft, ob ein Aufruf stattfand. |
+| `testWidgets`     | *(flutter_test)* Test, der Widgets in einer Test-Umgebung aufbaut und bedient (`tester.tap`, `pumpAndSettle`). |
