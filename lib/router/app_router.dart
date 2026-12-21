@@ -1,4 +1,5 @@
-import 'package:blog_app/data/sample_blogs.dart';
+import 'package:blog_app/data/blog_repository.dart';
+import 'package:blog_app/models/blog.dart';
 import 'package:blog_app/screens/blog_detail.dart';
 import 'package:blog_app/screens/blog_editor.dart';
 import 'package:blog_app/screens/home.dart';
@@ -7,14 +8,18 @@ import 'package:blog_app/router/app_routes.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+List<Blog> get _blogs => BlogRepository.instance.getBlogs();
+
 int _indexOf(GoRouterState state) =>
-    sampleBlogs.indexWhere((b) => '${b.id}' == state.pathParameters['id']);
+    _blogs.indexWhere((b) => '${b.id}' == state.pathParameters['id']);
 
 GoRouter createRouter() => GoRouter(
   initialLocation: AppRoutes.home,
   routes: [
-    StatefulShellRoute.indexedStack(
+    StatefulShellRoute(
       builder: (context, state, shell) => ScaffoldWithNavBar(shell: shell),
+      // only the active tab is built, so Home reloads the blogs in initState() on every tab switch
+      navigatorContainerBuilder: (context, shell, children) => children[shell.currentIndex],
       branches: [
         StatefulShellBranch(
           routes: [
@@ -24,14 +29,13 @@ GoRouter createRouter() => GoRouter(
               routes: [
                 GoRoute(
                   path: AppRoutes.blogDetail,
-                  // unknown id (e.g. stale deep link) -> back to the list
                   redirect: (context, state) => _indexOf(state) < 0 ? AppRoutes.home : null,
                   builder: (context, state) =>
-                      BlogDetail(blogList: sampleBlogs, index: _indexOf(state)),
+                      BlogDetail(blogList: _blogs, index: _indexOf(state)),
                   routes: [
                     GoRoute(
                       path: AppRoutes.blogEdit,
-                      builder: (context, state) => BlogEditor(blog: sampleBlogs[_indexOf(state)]),
+                      builder: (context, state) => BlogEditor(blog: _blogs[_indexOf(state)]),
                     ),
                   ],
                 ),
@@ -54,7 +58,6 @@ GoRouter createRouter() => GoRouter(
   ],
 );
 
-// Bottom bar on phones, side rail on wide screens.
 class ScaffoldWithNavBar extends StatelessWidget {
   const ScaffoldWithNavBar({super.key, required this.shell});
 

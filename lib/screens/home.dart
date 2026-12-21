@@ -1,12 +1,25 @@
-import 'package:blog_app/data/sample_blogs.dart';
+import 'package:blog_app/data/blog_repository.dart';
 import 'package:blog_app/models/blog.dart';
 import 'package:blog_app/screens/blog_detail.dart';
 import 'package:blog_app/router/app_routes.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-class Home extends StatelessWidget {
+class Home extends StatefulWidget {
   const Home({super.key});
+
+  @override
+  State<Home> createState() => _HomeState();
+}
+
+class _HomeState extends State<Home> {
+  late List<Blog> _blogs;
+
+  @override
+  void initState() {
+    super.initState();
+    _blogs = BlogRepository.instance.getBlogs();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -15,8 +28,8 @@ class Home extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.all(8.0),
         child: ListView.builder(
-          itemCount: sampleBlogs.length,
-          itemBuilder: (context, index) => BlogWidget(blog: sampleBlogs[index]),
+          itemCount: _blogs.length,
+          itemBuilder: (context, index) => BlogWidget(blog: _blogs[index]),
         ),
       ),
     );

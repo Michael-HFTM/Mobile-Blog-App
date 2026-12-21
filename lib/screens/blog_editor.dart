@@ -1,3 +1,4 @@
+import 'package:blog_app/data/blog_repository.dart';
 import 'package:blog_app/models/blog.dart';
 import 'package:blog_app/router/app_routes.dart';
 import 'package:go_router/go_router.dart';
@@ -15,27 +16,23 @@ class BlogEditor extends StatefulWidget {
 
 class _BlogEditorState extends State<BlogEditor> {
   final _formKey = GlobalKey<FormState>();
-  late final _title = TextEditingController(text: widget.blog?.title);
-  late final _content = TextEditingController(text: widget.blog?.contentPreview);
-
-  @override
-  void dispose() {
-    _title.dispose();
-    _content.dispose();
-    super.dispose();
-  }
+  String _title = "";
+  String _content = "";
 
   String? _required(String? value) =>
       (value == null || value.trim().isEmpty) ? "Darf nicht leer sein" : null;
 
   void _save() {
-    // UI only: nothing is persisted yet. Editing returns to the detail page,
-    // creating (its own tab, nothing to pop) goes to the list.
-    if (!_formKey.currentState!.validate()) return;
-    if (context.canPop()) return context.pop();
-    // the tab keeps its state, so start with an empty form next time
-    _title.clear();
-    _content.clear();
+    final form = _formKey.currentState!;
+    if (!form.validate()) return;
+    form.save();
+
+    if (widget.blog != null) {
+      // TODO: save the changes via the repository
+      context.pop();
+      return;
+    }
+    BlogRepository.instance.addBlog(title: _title, content: _content);
     context.go(AppRoutes.home);
   }
 
@@ -54,17 +51,19 @@ class _BlogEditorState extends State<BlogEditor> {
           padding: const EdgeInsets.all(16.0),
           children: [
             TextFormField(
-              controller: _title,
+              initialValue: widget.blog?.title,
               decoration: const InputDecoration(labelText: "Titel"),
               validator: _required,
+              onSaved: (value) => _title = value!.trim(),
             ),
             const SizedBox(height: 16.0),
             TextFormField(
-              controller: _content,
+              initialValue: widget.blog?.contentPreview,
               decoration: const InputDecoration(labelText: "Inhalt", alignLabelWithHint: true),
               minLines: 8,
               maxLines: null,
               validator: _required,
+              onSaved: (value) => _content = value!.trim(),
             ),
           ],
         ),

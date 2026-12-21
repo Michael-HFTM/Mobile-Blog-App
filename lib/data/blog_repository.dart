@@ -1,0 +1,27 @@
+import 'package:blog_app/data/sample_blogs.dart';
+import 'package:blog_app/models/blog.dart';
+
+// TODO: load and save via the backend instead of keeping the blogs in memory
+class BlogRepository {
+  BlogRepository._();
+
+  static final instance = BlogRepository._();
+
+  final _blogs = [...sampleBlogs];
+
+  List<Blog> getBlogs() => List.of(_blogs);
+
+  void addBlog({required String title, required String content}) {
+    _blogs.add(
+      Blog(
+        id: _blogs.isEmpty ? 1 : _blogs.last.id + 1,
+        title: title,
+        contentPreview: content,
+        author: "michael-hftm", // TODO: use the logged-in user
+        createdAt: DateTime.now(),
+        likes: 0,
+        comments: 0,
+      ),
+    );
+  }
+}
