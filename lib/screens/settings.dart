@@ -21,29 +21,31 @@ class _SettingsState extends State<Settings> {
       body: ListView(
         children: [
           const _SectionTitle("Design"),
-          RadioGroup<ThemeMode>(
-            groupValue: themeMode.value,
-            onChanged: (value) => themeMode.value = value!,
-            child: const Column(
-              children: [
-                RadioListTile(value: ThemeMode.system, title: Text("System")),
-                RadioListTile(value: ThemeMode.light, title: Text("Hell")),
-                RadioListTile(value: ThemeMode.dark, title: Text("Dunkel")),
-              ],
-            ),
+          SegmentedButton<ThemeMode>(
+            expandedInsets: const EdgeInsets.symmetric(horizontal: 16),
+            segments: const [
+              ButtonSegment(
+                value: ThemeMode.system,
+                icon: Icon(Icons.brightness_auto),
+                label: Text("System"),
+              ),
+              ButtonSegment(value: ThemeMode.light, icon: Icon(Icons.light_mode), label: Text("Hell")),
+              ButtonSegment(value: ThemeMode.dark, icon: Icon(Icons.dark_mode), label: Text("Dunkel")),
+            ],
+            selected: {themeMode.value},
+            onSelectionChanged: (selection) => themeMode.value = selection.single,
           ),
-          const Divider(),
+          const SizedBox(height: 8),
           const _SectionTitle("Sprache"),
-          RadioGroup<String>(
-            groupValue: _locale,
-            onChanged: (value) => setState(() => _locale = value!),
-            child: const Column(
-              children: [
-                RadioListTile(value: "", title: Text("System")),
-                RadioListTile(value: "de", title: Text("Deutsch")),
-                RadioListTile(value: "en", title: Text("English")),
-              ],
-            ),
+          SegmentedButton<String>(
+            expandedInsets: const EdgeInsets.symmetric(horizontal: 16),
+            segments: const [
+              ButtonSegment(value: "", label: Text("System")),
+              ButtonSegment(value: "de", label: Text("Deutsch")),
+              ButtonSegment(value: "en", label: Text("English")),
+            ],
+            selected: {_locale},
+            onSelectionChanged: (selection) => setState(() => _locale = selection.single),
           ),
         ],
       ),
