@@ -1,7 +1,8 @@
-import 'package:blog_app/main.dart';
 import 'package:blog_app/theme/app_theme.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../test_app.dart';
 
 void main() {
   test('all text styles use the same font, headings are bold', () {
@@ -17,10 +18,10 @@ void main() {
   });
 
   testWidgets('app uses the theme', (tester) async {
-    await tester.pumpWidget(const MainApp());
+    await pumpApp(tester);
 
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
-    expect(app.title, "Blog App");
+    expect(tester.widget<Title>(find.byType(Title)).title, "Blog App");
     expect(app.theme?.colorScheme.brightness, Brightness.light);
     expect(app.darkTheme?.colorScheme.brightness, Brightness.dark);
   });
@@ -30,7 +31,7 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(const MainApp());
+    await pumpApp(tester);
     ThemeMode themeMode() => tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode!;
     expect(themeMode(), ThemeMode.system);
 
