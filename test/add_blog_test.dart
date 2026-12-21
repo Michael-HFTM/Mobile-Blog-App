@@ -16,7 +16,7 @@ void main() {
 
     await tester.enterText(find.widgetWithText(TextFormField, "Titel"), "Mein neuer Blog");
     await tester.enterText(find.widgetWithText(TextFormField, "Inhalt"), "Hallo Welt");
-    await tester.tap(find.byTooltip("Speichern"));
+    await tester.tap(find.text("Speichern"));
     await tester.pumpAndSettle();
 
     expect(find.text("Mein neuer Blog"), findsOneWidget);

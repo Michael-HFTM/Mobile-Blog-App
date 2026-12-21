@@ -42,31 +42,46 @@ class _BlogEditorState extends State<BlogEditor> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.blog == null ? "Neuer Beitrag" : "Beitrag bearbeiten"),
-        actions: [
-          IconButton(onPressed: _save, icon: const Icon(Icons.check), tooltip: "Speichern"),
-        ],
-      ),
+      appBar: AppBar(title: Text(widget.blog == null ? "Neuer Beitrag" : "Beitrag bearbeiten")),
       body: Form(
         key: _formKey,
-        child: ListView(
-          padding: const EdgeInsets.all(16.0),
+        child: Column(
           children: [
-            TextFormField(
-              initialValue: widget.blog?.title,
-              decoration: const InputDecoration(labelText: "Titel"),
-              validator: _required,
-              onSaved: (value) => _title = value!.trim(),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.all(16.0),
+                children: [
+                  TextFormField(
+                    initialValue: widget.blog?.title,
+                    decoration: const InputDecoration(labelText: "Titel"),
+                    validator: _required,
+                    onSaved: (value) => _title = value!.trim(),
+                  ),
+                  const SizedBox(height: 16.0),
+                  TextFormField(
+                    initialValue: widget.blog?.contentPreview,
+                    decoration: const InputDecoration(
+                      labelText: "Inhalt",
+                      alignLabelWithHint: true,
+                    ),
+                    minLines: 8,
+                    maxLines: null,
+                    validator: _required,
+                    onSaved: (value) => _content = value!.trim(),
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: 16.0),
-            TextFormField(
-              initialValue: widget.blog?.contentPreview,
-              decoration: const InputDecoration(labelText: "Inhalt", alignLabelWithHint: true),
-              minLines: 8,
-              maxLines: null,
-              validator: _required,
-              onSaved: (value) => _content = value!.trim(),
+            // in the body (not bottomNavigationBar), so it moves up with the keyboard
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(onPressed: _save, child: const Text("Speichern")),
+                ),
+              ),
             ),
           ],
         ),

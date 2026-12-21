@@ -51,16 +51,16 @@ class BlogDetail extends StatelessWidget {
         title: Text(blog.title),
         actions: [
           IconButton(
-            onPressed: () => context.go(AppRoutes.toBlogEdit(blog.id)),
-            icon: const Icon(Icons.edit),
-            tooltip: "Bearbeiten",
-          ),
-          IconButton(
             onPressed: () => _confirmDelete(context),
             icon: const Icon(Icons.delete),
             tooltip: "Löschen",
           ),
         ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => context.go(AppRoutes.toBlogEdit(blog.id)),
+        tooltip: "Bearbeiten",
+        child: const Icon(Icons.edit),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16.0),
