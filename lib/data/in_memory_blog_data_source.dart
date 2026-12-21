@@ -34,6 +34,11 @@ class InMemoryBlogDataSource implements BlogDataSource {
   }
 
   @override
+  Future<void> deleteBlog(int id) async {
+    _blogs.removeAt(_indexOf(id));
+  }
+
+  @override
   Future<void> setLiked(int id, {required bool liked}) async {
     final i = _indexOf(id);
     final blog = _blogs[i];

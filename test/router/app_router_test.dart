@@ -55,7 +55,8 @@ void main() {
     await tester.tap(find.widgetWithText(TextButton, "Löschen"));
     await tester.pumpAndSettle();
     expect(find.text("1 / 3"), findsNothing);
-    expect(find.text("Flutter Grundlagen"), findsOneWidget);
+    expect(find.text("Flutter Grundlagen"), findsNothing); // deleted
+    expect(find.text("ListView vs. Column"), findsOneWidget);
   });
 
   testWidgets('wide screen shows a side rail instead of the bottom bar', (tester) async {

@@ -15,7 +15,7 @@ class BlogDetail extends StatelessWidget {
     context.go(AppRoutes.toBlogDetail(blogList[index].id));
   }
 
-  Future<void> _confirmDelete(BuildContext context) async {
+  Future<void> _confirmDelete(BuildContext context, Blog blog) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -33,14 +33,19 @@ class BlogDetail extends StatelessWidget {
         ],
       ),
     );
-    // TODO: delete the blog via the repository
-    if (confirmed == true && context.mounted) context.go(AppRoutes.home);
+    if (confirmed != true || !context.mounted) return;
+    final provider = context.read<BlogProvider>();
+    // leave the page first, it can't show a blog that no longer exists
+    context.go(AppRoutes.home);
+    await provider.deleteBlog(blog);
   }
 
   @override
   Widget build(BuildContext context) {
     final blogList = context.watch<BlogProvider>().blogs;
     final index = blogList.indexWhere((b) => b.id == id);
+    // the page is still built while closing after the blog was deleted
+    if (index == -1) return const Scaffold();
     final blog = blogList[index];
     final textTheme = Theme.of(context).textTheme;
     final hasPrevious = index > 0;
@@ -51,7 +56,7 @@ class BlogDetail extends StatelessWidget {
         title: Text(blog.title),
         actions: [
           IconButton(
-            onPressed: () => _confirmDelete(context),
+            onPressed: () => _confirmDelete(context, blog),
             icon: const Icon(Icons.delete),
             tooltip: "Löschen",
           ),

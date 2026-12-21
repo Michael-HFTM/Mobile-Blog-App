@@ -84,6 +84,17 @@ void main() {
     expect(provider.blogs.single.title, "Neu");
   });
 
+  test('deleteBlog deletes via the repository and reloads', () async {
+    when(() => repository.deleteBlog(any())).thenAnswer((_) async {});
+    final provider = await loadedProvider();
+    when(() => repository.getBlogs()).thenAnswer((_) async => []);
+
+    await provider.deleteBlog(provider.blogs.single);
+
+    verify(() => repository.deleteBlog(1)).called(1);
+    expect(provider.blogs, isEmpty);
+  });
+
   test('toggleLike toggles via the repository and reloads', () async {
     when(() => repository.toggleLike(any())).thenAnswer((_) async {});
     final provider = await loadedProvider();

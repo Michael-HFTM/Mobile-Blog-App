@@ -48,6 +48,13 @@ void main() {
     verify(() => dataSource.updateBlog(3, title: "Neu", content: "Hallo")).called(1);
   });
 
+  test('deleteBlog deletes the blog in the data source', () async {
+    when(() => dataSource.deleteBlog(any())).thenAnswer((_) async {});
+
+    await repository.deleteBlog(3);
+    verify(() => dataSource.deleteBlog(3)).called(1);
+  });
+
   test('toggleLike likes a blog that is not liked yet and vice versa', () async {
     when(() => dataSource.setLiked(any(), liked: any(named: "liked"))).thenAnswer((_) async {});
 
