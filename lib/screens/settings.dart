@@ -29,8 +29,16 @@ class _SettingsState extends State<Settings> {
                 icon: Icon(Icons.brightness_auto),
                 label: Text("System"),
               ),
-              ButtonSegment(value: ThemeMode.light, icon: Icon(Icons.light_mode), label: Text("Hell")),
-              ButtonSegment(value: ThemeMode.dark, icon: Icon(Icons.dark_mode), label: Text("Dunkel")),
+              ButtonSegment(
+                value: ThemeMode.light,
+                icon: Icon(Icons.light_mode),
+                label: Text("Hell"),
+              ),
+              ButtonSegment(
+                value: ThemeMode.dark,
+                icon: Icon(Icons.dark_mode),
+                label: Text("Dunkel"),
+              ),
             ],
             selected: {themeMode.value},
             onSelectionChanged: (selection) => themeMode.value = selection.single,
